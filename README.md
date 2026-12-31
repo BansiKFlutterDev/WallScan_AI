@@ -126,3 +126,7 @@ To keep API keys and core integration logic private in this public repository, t
 | Detected Issues | Issue Breakdown | Maintenance Recommendations | Scan History |
 | :---: | :---: | :---: | :---: |
 | <img src="docs/screenshots/05_detected_issues.jpg" width="200" alt="Detected Issues" /> | <img src="docs/screenshots/06_issue_breakdown.jpg" width="200" alt="Issue Breakdown" /> | <img src="docs/screenshots/07_issue_recommendations.jpg" width="200" alt="Maintenance Recommendations" /> | <img src="docs/screenshots/08_scan_history.jpg" width="200" alt="Scan History" /> |
+
+| Profile & Settings | Exported PDF Report |
+| :---: | :---: |
+| <img src="docs/screenshots/09_profile_settings.jpg" width="200" alt="Profile and Settings" /> | <img src="docs/screenshots/10_pdf_report.jpg" width="360" alt="Exported PDF Report" /> |

@@ -57,3 +57,7 @@ backend/node_modules/
 # Private scan, API key & main API call code (must never be committed)
 lib/core/config/private_scan_config.dart
 lib/features/analysis/data/services/gemini_wall_analysis_service.dart
+
+# Documentation (keep README screenshots tracked)
+docs/*
+!docs/screenshots/
