@@ -119,9 +119,10 @@ To keep API keys and core integration logic private in this public repository, t
 
 ## Screenshots
 
-> Add your app screenshots under `docs/screenshots/` and link them here:
-> - Home Dashboard
-> - Camera Scanner & Image Preview
-> - Scan Results (Bounding Boxes)
-> - Issue Details & PDF Report
-> - Scan History (5 Defect Filters)
+| Home Dashboard | AI Surface Analysis | Scan Result (Single Defect) | Scan Result (Multi-Defect) |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/01_home_dashboard.jpg" width="200" alt="Home Dashboard" /> | <img src="docs/screenshots/02_ai_analysis.jpg" width="200" alt="AI Surface Analysis" /> | <img src="docs/screenshots/03_scan_result_single.jpg" width="200" alt="Scan Result Single Defect" /> | <img src="docs/screenshots/04_scan_result_multi.jpg" width="200" alt="Scan Result Multi Defect" /> |
+
+| Detected Issues | Issue Breakdown | Maintenance Recommendations | Scan History |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/05_detected_issues.jpg" width="200" alt="Detected Issues" /> | <img src="docs/screenshots/06_issue_breakdown.jpg" width="200" alt="Issue Breakdown" /> | <img src="docs/screenshots/07_issue_recommendations.jpg" width="200" alt="Maintenance Recommendations" /> | <img src="docs/screenshots/08_scan_history.jpg" width="200" alt="Scan History" /> |

@@ -186,6 +186,7 @@ class _ScanHistoryView extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          
                           Text(l10n.scanHistoryTitle, style: textTheme.displayLarge),
                           Text(
                             l10n.savedLocalInspections(loaded.allScans.length),
@@ -349,6 +350,7 @@ class _ScanHistoryView extends StatelessWidget {
                     ],
                   ),
                 ),
+                const SizedBox(height: AppSpacing.gutterLg),
                 ],
 
                 ...scans.map(
