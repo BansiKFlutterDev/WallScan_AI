@@ -11,6 +11,8 @@ import 'package:wallscan_ai/features/scan_result/domain/entities/wall_scan.dart'
 import 'package:wallscan_ai/features/scan_result/domain/repositories/scan_repository.dart';
 import 'package:wallscan_ai/features/scan_result/presentation/bloc/scan_result_cubit.dart';
 import 'package:wallscan_ai/features/scanner/presentation/bloc/scanner_cubit.dart';
+import 'package:wallscan_ai/features/settings/data/models/app_settings_collection.dart';
+import 'package:wallscan_ai/features/settings/data/repositories/isar_settings_repository.dart';
 import 'package:wallscan_ai/main.dart';
 
 class _FakeImageStorageService extends LocalImageStorageService {
@@ -91,6 +93,35 @@ class _FakeDeviceScanLimitService extends DeviceScanLimitService {
   Future<void> recordCompletedScan() async {
     used++;
   }
+}
+
+class _InMemorySettingsRepository extends SettingsRepository {
+  _InMemorySettingsRepository(this.settings);
+
+  AppSettingsCollection settings;
+
+  @override
+  Future<AppSettingsCollection> loadSettings() async => settings;
+
+  @override
+  Future<void> saveSettings(AppSettingsCollection value) async {
+    settings = value;
+  }
+}
+
+AppSettingsCollection _settingsWith({
+  required int scanCount,
+  required DateTime resetAt,
+}) {
+  return AppSettingsCollection()
+    ..id = 1
+    ..lidarAssist = true
+    ..autoAlignGrid = false
+    ..useMetricUnits = true
+    ..deviceId = 'test-device'
+    ..deviceScanCount = scanCount
+    ..onboardingCompleted = false
+    ..lastScanResetAt = resetAt;
 }
 
 void main() {
@@ -310,6 +341,48 @@ void main() {
     expect(cubit.state.errorMessage, isNotNull);
 
     await cubit.close();
+  });
+
+  test('Device scan limit resets to a fresh 5 scans on a new day', () async {
+    final exhaustedYesterday = _settingsWith(
+      scanCount: 5,
+      resetAt: DateTime.now().subtract(const Duration(days: 1)),
+    );
+    final repo = _InMemorySettingsRepository(exhaustedYesterday);
+    final service = DeviceScanLimitService(
+      settingsRepository: repo,
+      deviceIdFetcher: () async => 'test-device',
+    );
+
+    expect(await service.canScan(), isTrue);
+    expect(await service.getUsedScans(), 0);
+    expect(await service.getRemainingScans(), 5);
+
+    await service.recordCompletedScan();
+    expect(await service.getUsedScans(), 1);
+    expect(await service.getRemainingScans(), 4);
+    expect(exhaustedYesterday.lastScanResetAt.day, DateTime.now().day);
+  });
+
+  test('Device scan limit blocks after 5 successful scans on the same day', () async {
+    final settings = _settingsWith(
+      scanCount: 0,
+      resetAt: DateTime.now(),
+    );
+    final repo = _InMemorySettingsRepository(settings);
+    final service = DeviceScanLimitService(
+      settingsRepository: repo,
+      deviceIdFetcher: () async => 'test-device',
+    );
+
+    for (var i = 0; i < 5; i++) {
+      expect(await service.canScan(), isTrue);
+      await service.recordCompletedScan();
+    }
+
+    expect(await service.canScan(), isFalse);
+    expect(await service.getRemainingScans(), 0);
+    expect(await service.getUsedScans(), 5);
   });
 
   testWidgets('WallScanApp renders Splash and navigates to Onboarding', (
