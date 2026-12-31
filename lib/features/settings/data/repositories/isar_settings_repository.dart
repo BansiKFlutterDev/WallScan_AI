@@ -1,0 +1,36 @@
+import '../../../../core/services/isar_service.dart';
+import '../models/app_settings_collection.dart';
+
+class SettingsRepository {
+  SettingsRepository({IsarService? isarService})
+    : _isarService = isarService ?? IsarService.instance;
+
+  final IsarService _isarService;
+
+  Future<AppSettingsCollection> loadSettings() async {
+    final isar = await _isarService.db;
+    final existing = await isar.appSettingsCollections.get(1);
+    if (existing != null) return existing;
+
+    final defaults = AppSettingsCollection()
+      ..id = 1
+      ..lidarAssist = true
+      ..autoAlignGrid = false
+      ..useMetricUnits = true
+      ..deviceId = ''
+      ..deviceScanCount = 0;
+
+    await isar.writeTxn(() async {
+      await isar.appSettingsCollections.put(defaults);
+    });
+    return defaults;
+  }
+
+  Future<void> saveSettings(AppSettingsCollection settings) async {
+    final isar = await _isarService.db;
+    settings.id = 1;
+    await isar.writeTxn(() async {
+      await isar.appSettingsCollections.put(settings);
+    });
+  }
+}
