@@ -1,0 +1,12 @@
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="file" path="app_flutter/" />
+        <exclude domain="file" path="app_flutter/wallscan_images/" />
+        <exclude domain="file" path="app_flutter/wallscan_reports/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="app_flutter/" />
+        <exclude domain="file" path="app_flutter/wallscan_images/" />
+        <exclude domain="file" path="app_flutter/wallscan_reports/" />
+    </device-transfer>
+</data-extraction-rules>

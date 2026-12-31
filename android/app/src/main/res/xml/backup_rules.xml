@@ -1,0 +1,5 @@
+<full-backup-content>
+    <include domain="file" path="app_flutter/" />
+    <exclude domain="file" path="app_flutter/wallscan_images/" />
+    <exclude domain="file" path="app_flutter/wallscan_reports/" />
+</full-backup-content>
