@@ -20,6 +20,7 @@ class SettingsRepository {
       ..deviceId = ''
       ..deviceScanCount = 0
       ..onboardingCompleted = false
+      ..splashSeen = false
       ..lastScanResetAt = DateTime.fromMillisecondsSinceEpoch(0);
     await isar.writeTxn(() async {
       await isar.appSettingsCollections.put(defaults);
@@ -44,6 +45,18 @@ class SettingsRepository {
     final settings = await loadSettings();
     if (settings.onboardingCompleted) return;
     settings.onboardingCompleted = true;
+    await saveSettings(settings);
+  }
+
+  Future<bool> hasSeenSplash() async {
+    final settings = await loadSettings();
+    return settings.splashSeen;
+  }
+
+  Future<void> markSplashSeen() async {
+    final settings = await loadSettings();
+    if (settings.splashSeen) return;
+    settings.splashSeen = true;
     await saveSettings(settings);
   }
 }

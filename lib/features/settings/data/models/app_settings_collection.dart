@@ -12,5 +12,6 @@ class AppSettingsCollection {
   late String deviceId;
   late int deviceScanCount;
   late bool onboardingCompleted;
+  late bool splashSeen;
   late DateTime lastScanResetAt;
 }

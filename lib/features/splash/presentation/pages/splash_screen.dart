@@ -248,7 +248,20 @@ class _SplashScreenState extends State<SplashScreen>
                       ],
                     ),
 
-                    BlocBuilder<SplashCubit, SplashState>(
+                    BlocConsumer<SplashCubit, SplashState>(
+                      listenWhen: (previous, current) =>
+                          current.status == SplashStatus.ready &&
+                          current.splashSeen &&
+                          !current.navigatedAway,
+                      listener: (context, state) {
+                        final cubit = context.read<SplashCubit>();
+                        cubit.markNavigatedAway();
+                        Navigator.of(context).pushReplacementNamed(
+                          state.routeToHome
+                              ? AppRoutes.home
+                              : AppRoutes.onboarding,
+                        );
+                      },
                       builder: (context, state) {
                         final isReady = state.status == SplashStatus.ready;
                         return Column(
@@ -313,13 +326,20 @@ class _SplashScreenState extends State<SplashScreen>
                             TurquoiseCtaButton(
                               label: context.l10n.initializeStudio,
                               trailingIcon: Icons.arrow_forward_rounded,
-                              onPressed: () {
-                                Navigator.of(context).pushReplacementNamed(
-                                  state.routeToHome
-                                      ? AppRoutes.home
-                                      : AppRoutes.onboarding,
-                                );
-                              },
+                              onPressed: state.navigatedAway
+                                  ? null
+                                  : () {
+                                      final cubit =
+                                          context.read<SplashCubit>();
+                                      cubit.markNavigatedAway();
+                                      cubit.markSplashSeen();
+                                      Navigator.of(context)
+                                          .pushReplacementNamed(
+                                            state.routeToHome
+                                                ? AppRoutes.home
+                                                : AppRoutes.onboarding,
+                                          );
+                                    },
                             ),
                           ],
                         );

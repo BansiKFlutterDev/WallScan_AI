@@ -51,80 +51,90 @@ class WallScanApp extends StatelessWidget {
                 darkTheme: AppTheme.darkTheme,
                 themeMode: themeState.themeMode,
                 locale: localeState.locale,
-            supportedLocales: AppLocalizations.supportedLocales,
-            localizationsDelegates: const [
-              AppLocalizations.delegate,
-              GlobalMaterialLocalizations.delegate,
-              GlobalWidgetsLocalizations.delegate,
-              GlobalCupertinoLocalizations.delegate,
-            ],
-            initialRoute: AppRoutes.splash,
-            onGenerateRoute: (settings) {
-          switch (settings.name) {
-            case AppRoutes.splash:
-              return buildAppRoute(const SplashScreen(), settings);
-            case AppRoutes.onboarding:
-              return buildAppRoute(const OnboardingScreen(), settings);
-            case AppRoutes.home:
-              return buildAppRoute(
-                const MainShellScreen(initialIndex: 0),
-                settings,
-              );
-            case AppRoutes.cameraScanner:
-              final mode = settings.arguments as String?;
-              return buildAppRoute(
-                CameraScannerScreen(initialMode: mode),
-                settings,
-              );
-            case AppRoutes.gallerySelection:
-              final mode = (settings.arguments as String?) ?? 'Standard AI';
-              return buildAppRoute(
-                GallerySelectionScreen(scanMode: mode),
-                settings,
-              );
-            case AppRoutes.imagePreview:
-              final args =
-                  (settings.arguments as ScannerPreviewArgs?) ??
-                  const ScannerPreviewArgs();
-              return buildAppRoute(ImagePreviewScreen(args: args), settings);
-            case AppRoutes.aiAnalysis:
-              final args =
-                  (settings.arguments as ScannerPreviewArgs?) ??
-                  const ScannerPreviewArgs();
-              return buildAppRoute(
-                AiAnalysisLoadingScreen(args: args),
-                settings,
-              );
-            case AppRoutes.scanResults:
-              final scan = settings.arguments as WallScan?;
-              return buildAppRoute(ScanResultsScreen(scan: scan), settings);
-            case AppRoutes.scanDetails:
-              final args =
-                  settings.arguments
-                      as ({
-                        WallIssue issue,
-                        WallScan scan,
-                        ScanResultCubit? cubit,
-                      });
-              return buildAppRoute(
-                ScanDetailsScreen(
-                  issue: args.issue,
-                  scan: args.scan,
-                  cubit: args.cubit,
-                ),
-                settings,
-              );
-            case AppRoutes.scanHistory:
-              return buildAppRoute(
-                const MainShellScreen(initialIndex: 1),
-                settings,
-              );
-            case AppRoutes.aboutPrivacy:
-              return buildAppRoute(const AboutPrivacyScreen(), settings);
-            default:
-              return buildAppRoute(const SplashScreen(), settings);
-          }
-        },
+                supportedLocales: AppLocalizations.supportedLocales,
+                localizationsDelegates: const [
+                  AppLocalizations.delegate,
+                  GlobalMaterialLocalizations.delegate,
+                  GlobalWidgetsLocalizations.delegate,
+                  GlobalCupertinoLocalizations.delegate,
+                ],
+                initialRoute: AppRoutes.splash,
+                onGenerateRoute: (settings) {
+                  switch (settings.name) {
+                    case AppRoutes.splash:
+                      return buildAppRoute(const SplashScreen(), settings);
+                    case AppRoutes.onboarding:
+                      return buildAppRoute(const OnboardingScreen(), settings);
+                    case AppRoutes.home:
+                      return buildAppRoute(
+                        const MainShellScreen(initialIndex: 0),
+                        settings,
+                      );
+                    case AppRoutes.cameraScanner:
+                      final mode = settings.arguments as String?;
+                      return buildAppRoute(
+                        CameraScannerScreen(initialMode: mode),
+                        settings,
+                      );
+                    case AppRoutes.gallerySelection:
+                      final mode =
+                          (settings.arguments as String?) ?? 'Standard AI';
+                      return buildAppRoute(
+                        GallerySelectionScreen(scanMode: mode),
+                        settings,
+                      );
+                    case AppRoutes.imagePreview:
+                      final args =
+                          (settings.arguments as ScannerPreviewArgs?) ??
+                          const ScannerPreviewArgs();
+                      return buildAppRoute(
+                        ImagePreviewScreen(args: args),
+                        settings,
+                      );
+                    case AppRoutes.aiAnalysis:
+                      final args =
+                          (settings.arguments as ScannerPreviewArgs?) ??
+                          const ScannerPreviewArgs();
+                      return buildAppRoute(
+                        AiAnalysisLoadingScreen(args: args),
+                        settings,
+                      );
+                    case AppRoutes.scanResults:
+                      final scan = settings.arguments as WallScan?;
+                      return buildAppRoute(
+                        ScanResultsScreen(scan: scan),
+                        settings,
+                      );
+                    case AppRoutes.scanDetails:
+                      final args =
+                          settings.arguments
+                              as ({
+                                WallIssue issue,
+                                WallScan scan,
+                                ScanResultCubit? cubit,
+                              });
+                      return buildAppRoute(
+                        ScanDetailsScreen(
+                          issue: args.issue,
+                          scan: args.scan,
+                          cubit: args.cubit,
+                        ),
+                        settings,
+                      );
+                    case AppRoutes.scanHistory:
+                      return buildAppRoute(
+                        const MainShellScreen(initialIndex: 1),
+                        settings,
+                      );
+                    case AppRoutes.aboutPrivacy:
+                      return buildAppRoute(
+                        const AboutPrivacyScreen(),
+                        settings,
+                      );
+                    default:
+                      return buildAppRoute(const SplashScreen(), settings);
+                  }
+                },
               );
             },
           );

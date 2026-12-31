@@ -48,8 +48,13 @@ const AppSettingsCollectionSchema = CollectionSchema(
       name: r'onboardingCompleted',
       type: IsarType.bool,
     ),
-    r'useMetricUnits': PropertySchema(
+    r'splashSeen': PropertySchema(
       id: 6,
+      name: r'splashSeen',
+      type: IsarType.bool,
+    ),
+    r'useMetricUnits': PropertySchema(
+      id: 7,
       name: r'useMetricUnits',
       type: IsarType.bool,
     ),
@@ -92,7 +97,8 @@ void _appSettingsCollectionSerialize(
   writer.writeDateTime(offsets[3], object.lastScanResetAt);
   writer.writeBool(offsets[4], object.lidarAssist);
   writer.writeBool(offsets[5], object.onboardingCompleted);
-  writer.writeBool(offsets[6], object.useMetricUnits);
+  writer.writeBool(offsets[6], object.splashSeen);
+  writer.writeBool(offsets[7], object.useMetricUnits);
 }
 
 AppSettingsCollection _appSettingsCollectionDeserialize(
@@ -109,7 +115,8 @@ AppSettingsCollection _appSettingsCollectionDeserialize(
   object.lastScanResetAt = reader.readDateTime(offsets[3]);
   object.lidarAssist = reader.readBool(offsets[4]);
   object.onboardingCompleted = reader.readBool(offsets[5]);
-  object.useMetricUnits = reader.readBool(offsets[6]);
+  object.splashSeen = reader.readBool(offsets[6]);
+  object.useMetricUnits = reader.readBool(offsets[7]);
   return object;
 }
 
@@ -133,6 +140,8 @@ P _appSettingsCollectionDeserializeProp<P>(
     case 5:
       return (reader.readBool(offset)) as P;
     case 6:
+      return (reader.readBool(offset)) as P;
+    case 7:
       return (reader.readBool(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -687,6 +696,19 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
+  splashSeenEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'splashSeen', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
   useMetricUnitsEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -795,6 +817,20 @@ extension AppSettingsCollectionQuerySortBy
   sortByOnboardingCompletedDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'onboardingCompleted', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortBySplashSeen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'splashSeen', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortBySplashSeenDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'splashSeen', Sort.desc);
     });
   }
 
@@ -914,6 +950,20 @@ extension AppSettingsCollectionQuerySortThenBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenBySplashSeen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'splashSeen', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenBySplashSeenDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'splashSeen', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
   thenByUseMetricUnits() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'useMetricUnits', Sort.asc);
@@ -969,6 +1019,13 @@ extension AppSettingsCollectionQueryWhereDistinct
   distinctByOnboardingCompleted() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'onboardingCompleted');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
+  distinctBySplashSeen() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'splashSeen');
     });
   }
 
@@ -1032,6 +1089,13 @@ extension AppSettingsCollectionQueryProperty
   onboardingCompletedProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'onboardingCompleted');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, bool, QQueryOperations>
+  splashSeenProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'splashSeen');
     });
   }
 
