@@ -2,7 +2,7 @@
 
 AI-powered **visible** wall surface inspection mobile application built with **Flutter & Dart** for **Android and iOS**.
 
-> **Portfolio Showcase Repository:** This public repository showcases the app's **UI, Clean Architecture, BLoC state management, local Isar database, and PDF reporting**. Sensitive API keys, scan-limit configuration, and the main AI API service implementation are intentionally excluded via `.gitignore` (see template files below).
+> **Portfolio Showcase Repository:** This public repository showcases the app's **UI, Clean Architecture, BLoC state management, local Isar database, and PDF reporting**. Sensitive API keys, scan-limit configuration, and the main AI API service implementation are intentionally excluded via `.gitignore`.
 
 ---
 
@@ -74,8 +74,6 @@ wallscan_ai/
 ├── lib/
 │   ├── main.dart
 │   ├── core/
-│   │   ├── config/
-│   │   │   └── private_scan_config.example.dart   # Template (real file gitignored)
 │   │   ├── localization/                          # EN / HI localization
 │   │   ├── routes/                                # Named routes
 │   │   ├── services/                              # Isar, image storage, env, device limit
@@ -83,8 +81,6 @@ wallscan_ai/
 │   │   └── widgets/                               # Reusable UI (incl. AnnotatedWallImage)
 │   └── features/
 │       ├── analysis/                              # Domain interface + loading UI
-│       │   └── data/services/
-│       │       └── gemini_wall_analysis_service.example.dart  # Stub (real file gitignored)
 │       ├── home/                                  # Dashboard & stats
 │       ├── onboarding/                            # Intro flow
 │       ├── report/                                # PDF report service
@@ -93,8 +89,6 @@ wallscan_ai/
 │       ├── scanner/                               # Camera, gallery & preview
 │       ├── settings/                              # Profile, stats, theme & language
 │       └── splash/                                # Splash screen
-├── portfolio/                                     # Developer portfolio webpage (index.html)
-├── test/                                          # Unit & widget tests
 └── pubspec.yaml
 ```
 
@@ -108,22 +102,16 @@ To keep API keys and core integration logic private in this public repository, t
 - `lib/core/config/private_scan_config.dart`
 - `lib/features/analysis/data/services/gemini_wall_analysis_service.dart`
 
-Placeholder templates (`*.example.dart`) are included to document the expected interfaces.
-
 ---
 
-## Local Setup (Private Copy)
+## Local Setup
 
-1. Copy the example files to their real filenames (which remain ignored by Git):
-   - `lib/core/config/private_scan_config.example.dart` → `private_scan_config.dart`
-   - `lib/features/analysis/data/services/gemini_wall_analysis_service.example.dart` → `gemini_wall_analysis_service.dart`
-2. Add your API key and desired scan limit in `private_scan_config.dart` (or `.env`).
-3. Run:
+1. Provide the private config and service files locally (ignored by Git).
+2. Run:
    ```bash
    flutter pub get
    dart run build_runner build --delete-conflicting-outputs
    flutter analyze
-   flutter test
    flutter run
    ```
 
