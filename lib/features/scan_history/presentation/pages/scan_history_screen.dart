@@ -136,9 +136,10 @@ class _ScanHistoryView extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Row(
-                      children: [
-                        if (loaded.allScans.isNotEmpty) ...[
+                    if (loaded.allScans.isNotEmpty)
+                      Row(
+                        children: [
+                          if (loaded.allScans.isNotEmpty) ...[
                           GestureDetector(
                             onTap: () => _confirmClearAll(context),
                             child: Container(
@@ -187,9 +188,9 @@ class _ScanHistoryView extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: AppSpacing.gutterLg),
-
-                TextField(
+                if (loaded.allScans.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.gutterLg),
+                  TextField(
                   onChanged: (value) =>
                       context.read<ScanHistoryCubit>().setSearchQuery(value),
                   decoration: InputDecoration(
@@ -290,51 +291,21 @@ class _ScanHistoryView extends StatelessWidget {
                     ],
                   ),
                 ),
-                const SizedBox(height: AppSpacing.gutterLg),
+                ],
 
                 if (scans.isEmpty)
-                  Container(
-                    padding: const EdgeInsets.all(AppSpacing.gutterXl),
-                    decoration: BoxDecoration(
-                      color: context.cardBg,
-                      borderRadius: BorderRadius.circular(AppRadii.xxl),
-                      border: Border.all(color: context.cardBorder),
-                    ),
-                    child: Column(
-                      children: [
-                        const Icon(
-                          Icons.history_toggle_off_rounded,
-                          size: 40,
-                          color: AppColors.secondary,
-                        ),
-                        const SizedBox(height: AppSpacing.gutterMd),
-                        Text(
-                          loaded.allScans.isEmpty
-                              ? l10n.noSavedInspectionsTitle
-                              : l10n.noMatchingScansTitle,
-                          style: textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: AppSpacing.gutterXs),
-                        Text(
-                          loaded.allScans.isEmpty
-                              ? l10n.noSavedInspectionsBody
-                              : l10n.noMatchingScansBody,
-                          textAlign: TextAlign.center,
-                          style: textTheme.bodyMedium,
-                        ),
-                        if (loaded.allScans.isEmpty) ...[
-                          const SizedBox(height: AppSpacing.gutterLg),
-                          TurquoiseCtaButton(
-                            label: l10n.startNewScan,
-                            icon: Icons.photo_camera_rounded,
-                            onPressed: () => Navigator.of(
-                              context,
-                              rootNavigator: true,
-                            ).pushNamed(AppRoutes.cameraScanner),
-                          ),
-                        ],
-                      ],
-                    ),
+                  _HistoryEmptyState(
+                    hasSavedScans: loaded.allScans.isNotEmpty,
+                    onStartScan: () => Navigator.of(
+                      context,
+                      rootNavigator: true,
+                    ).pushNamed(AppRoutes.cameraScanner),
+                    onShowAll: () {
+                      context.read<ScanHistoryCubit>().setSearchQuery('');
+                      context.read<ScanHistoryCubit>().setFilter(
+                        HistoryFilter.all,
+                      );
+                    },
                   )
                 else
                   ...scans.map(
@@ -402,6 +373,84 @@ class _FilterChip extends StatelessWidget {
                 : context.mutedInk,
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _HistoryEmptyState extends StatelessWidget {
+  const _HistoryEmptyState({
+    required this.hasSavedScans,
+    required this.onStartScan,
+    required this.onShowAll,
+  });
+
+  final bool hasSavedScans;
+  final VoidCallback onStartScan;
+  final VoidCallback onShowAll;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
+    final minHeight = (MediaQuery.sizeOf(context).height * 0.52).clamp(
+      280.0,
+      520.0,
+    );
+
+    return Container(
+      constraints: BoxConstraints(minHeight: minHeight),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.gutterLg,
+        vertical: AppSpacing.gutterXl,
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            width: 88,
+            height: 88,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: context.chipBg,
+              border: Border.all(color: context.softBorder),
+            ),
+            child: const Icon(
+              Icons.history_toggle_off_rounded,
+              size: 40,
+              color: AppColors.secondary,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.gutterLg),
+          Text(
+            hasSavedScans
+                ? l10n.noMatchingScansTitle
+                : l10n.noSavedInspectionsTitle,
+            textAlign: TextAlign.center,
+            style: textTheme.headlineMedium,
+          ),
+          const SizedBox(height: AppSpacing.gutterSm),
+          Text(
+            hasSavedScans
+                ? l10n.noMatchingScansBody
+                : l10n.noSavedInspectionsBody,
+            textAlign: TextAlign.center,
+            style: textTheme.bodyMedium,
+          ),
+          const SizedBox(height: AppSpacing.gutterLg),
+          if (hasSavedScans)
+            TurquoiseCtaButton(
+              label: l10n.seeAll,
+              icon: Icons.filter_alt_off_outlined,
+              onPressed: onShowAll,
+            )
+          else
+            TurquoiseCtaButton(
+              label: l10n.startNewScan,
+              icon: Icons.photo_camera_rounded,
+              onPressed: onStartScan,
+            ),
+        ],
       ),
     );
   }

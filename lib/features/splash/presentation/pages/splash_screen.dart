@@ -44,6 +44,10 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final mediaSize = MediaQuery.sizeOf(context);
+    final mediaPadding = MediaQuery.paddingOf(context);
+    final glowSize = (mediaSize.shortestSide * 0.72).clamp(210.0, 300.0);
+    final brandScale = glowSize / 300.0;
 
     return BlocProvider(
       create: (_) => SplashCubit()..initialize(),
@@ -70,13 +74,13 @@ class _SplashScreenState extends State<SplashScreen>
               ),
             ),
             Positioned(
-              top: MediaQuery.sizeOf(context).height * 0.22,
+              top: mediaPadding.top + mediaSize.height * 0.16,
               left: 0,
               right: 0,
               child: Center(
                 child: Container(
-                  width: 280,
-                  height: 280,
+                  width: glowSize,
+                  height: glowSize,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.electricTeal.withValues(alpha: 0.10),
@@ -151,16 +155,16 @@ class _SplashScreenState extends State<SplashScreen>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         SizedBox(
-                          width: 184,
-                          height: 184,
+                          width: 184 * brandScale,
+                          height: 184 * brandScale,
                           child: Stack(
                             alignment: Alignment.center,
                             children: [
                               ScaleTransition(
                                 scale: _radarScale,
                                 child: Container(
-                                  width: 176,
-                                  height: 176,
+                                  width: 176 * brandScale,
+                                  height: 176 * brandScale,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
                                     border: Border.all(
@@ -172,8 +176,8 @@ class _SplashScreenState extends State<SplashScreen>
                                 ),
                               ),
                               Container(
-                                width: 144,
-                                height: 144,
+                                width: 144 * brandScale,
+                                height: 144 * brandScale,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
                                   border: Border.all(
@@ -184,8 +188,8 @@ class _SplashScreenState extends State<SplashScreen>
                                 ),
                               ),
                               Container(
-                                width: 112,
-                                height: 112,
+                                width: 112 * brandScale,
+                                height: 112 * brandScale,
                                 decoration: BoxDecoration(
                                   color: AppColors.navySurface.withValues(
                                     alpha: 0.92,
@@ -310,8 +314,11 @@ class _SplashScreenState extends State<SplashScreen>
                               label: context.l10n.initializeStudio,
                               trailingIcon: Icons.arrow_forward_rounded,
                               onPressed: () {
-                                Navigator.of(context)
-                                    .pushReplacementNamed(AppRoutes.onboarding);
+                                Navigator.of(context).pushReplacementNamed(
+                                  state.routeToHome
+                                      ? AppRoutes.home
+                                      : AppRoutes.onboarding,
+                                );
                               },
                             ),
                           ],

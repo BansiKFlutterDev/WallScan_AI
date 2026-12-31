@@ -19,10 +19,6 @@ class FloatingBottomNav extends StatelessWidget {
   final ValueChanged<NavTab>? onTabSelected;
   final VoidCallback? onScanTap;
 
-  static const double _barHeight = 64;
-  static const double _orbSize = 58;
-  static const double _orbLift = 14;
-
   void _navigateTo(
     BuildContext context,
     NavTab tab,
@@ -39,6 +35,16 @@ class FloatingBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final compact = screenWidth < 360;
+    final barHeight = compact ? 58.0 : 64.0;
+    final orbSize = compact ? 52.0 : 58.0;
+    final orbLift = compact ? 10.0 : 14.0;
+    final iconSize = compact ? 20.0 : 22.0;
+    final labelFontSize = compact ? 10.0 : 11.0;
+    final maxBarWidth = (screenWidth - (2 * AppSpacing.pageMargin))
+        .clamp(0.0, 360.0);
+
     return SafeArea(
       top: false,
       child: Padding(
@@ -51,15 +57,15 @@ class FloatingBottomNav extends StatelessWidget {
         child: Center(
           heightFactor: 1,
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 360),
+            constraints: BoxConstraints(maxWidth: maxBarWidth),
             child: SizedBox(
-              height: _barHeight + _orbLift,
+              height: barHeight + orbLift,
               child: Stack(
                 alignment: Alignment.bottomCenter,
                 clipBehavior: Clip.none,
                 children: [
                   Container(
-                    height: _barHeight,
+                    height: barHeight,
                     decoration: BoxDecoration(
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(AppRadii.hero),
@@ -84,6 +90,8 @@ class FloatingBottomNav extends StatelessWidget {
                               activeIcon: Icons.home_rounded,
                               label: context.l10n.navHome,
                               isActive: activeTab == NavTab.home,
+                              iconSize: iconSize,
+                              labelFontSize: labelFontSize,
                               onTap: () => _navigateTo(
                                 context,
                                 NavTab.home,
@@ -92,13 +100,15 @@ class FloatingBottomNav extends StatelessWidget {
                               ),
                             ),
                           ),
-                          const SizedBox(width: _orbSize + AppSpacing.gutterMd),
+                          SizedBox(width: orbSize + AppSpacing.gutterSm),
                           Expanded(
                             child: _NavItem(
                               icon: Icons.history_outlined,
                               activeIcon: Icons.history_rounded,
                               label: context.l10n.navHistory,
                               isActive: activeTab == NavTab.history,
+                              iconSize: iconSize,
+                              labelFontSize: labelFontSize,
                               onTap: () => _navigateTo(
                                 context,
                                 NavTab.history,
@@ -111,11 +121,10 @@ class FloatingBottomNav extends StatelessWidget {
                       ),
                     ),
                   ),
-
                   Positioned(
                     top: 0,
                     child: _CenterScanOrb(
-                      size: _orbSize,
+                      size: orbSize,
                       onTap: onScanTap ??
                           () => Navigator.of(context, rootNavigator: true)
                               .pushNamed(AppRoutes.cameraScanner),
@@ -137,6 +146,8 @@ class _NavItem extends StatelessWidget {
     required this.activeIcon,
     required this.label,
     required this.isActive,
+    required this.iconSize,
+    required this.labelFontSize,
     required this.onTap,
   });
 
@@ -144,6 +155,8 @@ class _NavItem extends StatelessWidget {
   final IconData activeIcon;
   final String label;
   final bool isActive;
+  final double iconSize;
+  final double labelFontSize;
   final VoidCallback onTap;
 
   @override
@@ -165,21 +178,23 @@ class _NavItem extends StatelessWidget {
             child: Icon(
               isActive ? activeIcon : icon,
               key: ValueKey<bool>(isActive),
-              size: 22,
+              size: iconSize,
               color: foregroundColor,
             ),
           ),
           const SizedBox(height: 3),
-          Text(
-            label,
-            style: textTheme.labelSmall?.copyWith(
-              fontSize: 11,
-              fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
-              letterSpacing: 0.2,
-              color: foregroundColor,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: textTheme.labelSmall?.copyWith(
+                fontSize: labelFontSize,
+                fontWeight: isActive ? FontWeight.w700 : FontWeight.w500,
+                letterSpacing: 0.2,
+                color: foregroundColor,
+              ),
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 4),
           AnimatedContainer(
@@ -240,11 +255,11 @@ class _CenterScanOrb extends StatelessWidget {
                 end: Alignment.topRight,
               ),
             ),
-            child: const Center(
+            child: Center(
               child: Icon(
                 Icons.center_focus_strong_rounded,
                 color: AppColors.onTurquoise,
-                size: 26,
+                size: size * 0.45,
               ),
             ),
           ),

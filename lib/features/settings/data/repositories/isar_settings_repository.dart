@@ -18,8 +18,9 @@ class SettingsRepository {
       ..autoAlignGrid = false
       ..useMetricUnits = true
       ..deviceId = ''
-      ..deviceScanCount = 0;
-
+      ..deviceScanCount = 0
+      ..onboardingCompleted = false
+      ..lastScanResetAt = DateTime.fromMillisecondsSinceEpoch(0);
     await isar.writeTxn(() async {
       await isar.appSettingsCollections.put(defaults);
     });
@@ -32,5 +33,17 @@ class SettingsRepository {
     await isar.writeTxn(() async {
       await isar.appSettingsCollections.put(settings);
     });
+  }
+
+  Future<bool> hasCompletedOnboarding() async {
+    final settings = await loadSettings();
+    return settings.onboardingCompleted;
+  }
+
+  Future<void> markOnboardingCompleted() async {
+    final settings = await loadSettings();
+    if (settings.onboardingCompleted) return;
+    settings.onboardingCompleted = true;
+    await saveSettings(settings);
   }
 }

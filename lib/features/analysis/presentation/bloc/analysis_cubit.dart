@@ -131,6 +131,8 @@ class AnalysisCubit extends Cubit<AnalysisState> {
       if (isClosed) return;
       await _scanLimitService.recordCompletedScan();
       if (isClosed) return;
+      await _scanLimitService.recordCompletedScan();
+      if (isClosed) return;
 
       emit(
         AnalysisState(
@@ -144,9 +146,6 @@ class AnalysisCubit extends Cubit<AnalysisState> {
         ),
       );
     } on AnalysisLimitReachedException catch (e) {
-      if (isClosed) return;
-      await _scanLimitService.recordCompletedScan();
-      if (isClosed) return;
       emit(
         AnalysisState(
           isLimitReached: true,
@@ -154,9 +153,6 @@ class AnalysisCubit extends Cubit<AnalysisState> {
         ),
       );
     } on AnalysisNoInternetException catch (e) {
-      if (isClosed) return;
-      await _scanLimitService.recordCompletedScan();
-      if (isClosed) return;
       emit(
         AnalysisState(
           isNoInternet: true,
@@ -174,9 +170,6 @@ class AnalysisCubit extends Cubit<AnalysisState> {
       if (isClosed) return;
       emit(AnalysisState(errorMessage: e.message));
     } catch (_) {
-      if (isClosed) return;
-      await _scanLimitService.recordCompletedScan();
-      if (isClosed) return;
       emit(
         const AnalysisState(
           errorMessage:

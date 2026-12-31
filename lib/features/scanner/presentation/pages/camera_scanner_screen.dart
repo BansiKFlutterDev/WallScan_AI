@@ -49,6 +49,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   int _initGeneration = 0;
   bool _isDisposed = false;
   bool _isNavigatingToPreview = false;
+  Timer? _permissionRetryTimer;
 
   @override
   void initState() {
@@ -57,6 +58,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _initializeCameras();
+        _schedulePermissionAutoRetry();
       }
     });
   }
@@ -64,6 +66,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   @override
   void dispose() {
     _isDisposed = true;
+    _permissionRetryTimer?.cancel();
     _initGeneration++;
     WidgetsBinding.instance.removeObserver(this);
     final controller = _cameraController;
@@ -94,6 +97,30 @@ class _CameraScannerViewState extends State<_CameraScannerView>
     } else if (state == AppLifecycleState.resumed && !_isNavigatingToPreview) {
       _initializeCameraAtIndex(_selectedCameraIndex);
     }
+  }
+
+  void _schedulePermissionAutoRetry() {
+    _permissionRetryTimer?.cancel();
+    _permissionRetryTimer = Timer.periodic(
+      const Duration(milliseconds: 1200),
+      (timer) {
+        if (_isDisposed || !mounted) {
+          timer.cancel();
+          return;
+        }
+        final cubit = context.read<ScannerCubit>();
+        if (cubit.state.isCameraReady) {
+          timer.cancel();
+          return;
+        }
+        if (!cubit.state.isPermissionDenied ||
+            _isNavigatingToPreview ||
+            _activeInitFuture != null) {
+          return;
+        }
+        _initializeCameras();
+      },
+    );
   }
 
   Future<void> _safeDisposeController(
@@ -293,6 +320,9 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       message: message,
       isPermissionDenied: isDenied,
     );
+    if (isDenied) {
+      _schedulePermissionAutoRetry();
+    }
   }
 
   Future<void> _toggleFlash() async {
@@ -436,6 +466,11 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final l10n = context.l10n;
+    final mediaWidth = MediaQuery.sizeOf(context).width;
+    final captureSize = (mediaWidth * 0.21).clamp(68.0, 88.0);
+    final previewMaxWidth = (
+      mediaWidth - (2 * AppSpacing.pageMargin) - (2 * AppSpacing.gutterXl)
+    ).clamp(220.0, 310.0);
 
     return BlocConsumer<ScannerCubit, ScannerState>(
       listenWhen: (prev, curr) =>
@@ -627,8 +662,8 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                                 child: AspectRatio(
                                   aspectRatio: 3 / 4,
                                   child: ConstrainedBox(
-                                    constraints: const BoxConstraints(
-                                      maxWidth: 310,
+                                    constraints: BoxConstraints(
+                                      maxWidth: previewMaxWidth,
                                     ),
                                     child: Stack(
                                       children: [
@@ -770,8 +805,8 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                                     duration: const Duration(milliseconds: 150),
                                     opacity: hasLivePreview ? 1.0 : 0.45,
                                     child: Container(
-                                      width: 84,
-                                      height: 84,
+                                      width: captureSize,
+                                      height: captureSize,
                                       padding: const EdgeInsets.all(6),
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,

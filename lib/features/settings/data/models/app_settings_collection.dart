@@ -11,4 +11,6 @@ class AppSettingsCollection {
   late bool useMetricUnits;
   late String deviceId;
   late int deviceScanCount;
+  late bool onboardingCompleted;
+  late DateTime lastScanResetAt;
 }

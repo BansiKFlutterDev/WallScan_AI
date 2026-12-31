@@ -9,7 +9,6 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/annotated_wall_image.dart';
-import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../../data/repositories/isar_scan_repository.dart';
 import '../../domain/entities/wall_issue.dart';
 import '../../domain/entities/wall_scan.dart';
@@ -536,17 +535,6 @@ class _ScanResultsView extends StatelessWidget {
     );
   }
 
-  Color _colorForSeverity(IssueSeverity severity) {
-    switch (severity) {
-      case IssueSeverity.high:
-        return AppColors.error;
-      case IssueSeverity.moderate:
-        return AppColors.warning;
-      case IssueSeverity.low:
-        return AppColors.secondary;
-    }
-  }
-
   void _openIssueDetails(BuildContext context, WallIssue issue, WallScan scan) {
     Navigator.of(context).pushNamed(
       AppRoutes.scanDetails,
@@ -587,62 +575,6 @@ class _CircleIconBtn extends StatelessWidget {
           border: borderColor != null ? Border.all(color: borderColor!) : null,
         ),
         child: Icon(icon, color: iconColor, size: 22),
-      ),
-    );
-  }
-}
-
-class _MarkerPill extends StatelessWidget {
-  const _MarkerPill({
-    required this.issue,
-    required this.borderColor,
-    required this.badgeColor,
-    required this.badgeTextColor,
-    required this.onTap,
-  });
-
-  final WallIssue issue;
-  final Color borderColor;
-  final Color badgeColor;
-  final Color badgeTextColor;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final textTheme = Theme.of(context).textTheme;
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.fromLTRB(4, 4, 10, 4),
-        decoration: BoxDecoration(
-          color: AppColors.navyDeep.withValues(alpha: 0.88),
-          borderRadius: BorderRadius.circular(AppRadii.full),
-          border: Border.all(color: borderColor.withValues(alpha: 0.90)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 20,
-              height: 20,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: badgeColor,
-              ),
-              child: Center(
-                child: Text(
-                  '${issue.markerNumber}',
-                  style: AppTheme.monoSm(color: badgeTextColor),
-                ),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Text(
-              '${issue.shortLabel} ${issue.confidence.round()}%',
-              style: textTheme.labelSmall?.copyWith(color: AppColors.onPrimary),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -818,46 +750,6 @@ class _IssueCard extends StatelessWidget {
       ),
     );
   }
-}
-
-class _RealDetectionBoxesPainter extends CustomPainter {
-  const _RealDetectionBoxesPainter({required this.issues});
-
-  final List<WallIssue> issues;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    for (final issue in issues) {
-      if (!issue.hasBoundingBox) continue;
-      final rect = Rect.fromLTRB(
-        issue.bboxLeft! * size.width,
-        issue.bboxTop! * size.height,
-        issue.bboxRight! * size.width,
-        issue.bboxBottom! * size.height,
-      );
-      final color = issue.severity == IssueSeverity.high
-          ? AppColors.error
-          : (issue.severity == IssueSeverity.moderate
-                ? AppColors.electricTeal
-                : AppColors.turquoise);
-
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect, const Radius.circular(8)),
-        Paint()..color = color.withValues(alpha: 0.12),
-      );
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rect, const Radius.circular(8)),
-        Paint()
-          ..color = color
-          ..strokeWidth = 2.2
-          ..style = PaintingStyle.stroke,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _RealDetectionBoxesPainter oldDelegate) =>
-      oldDelegate.issues != issues;
 }
 
 class _ScoreRingPainter extends CustomPainter {

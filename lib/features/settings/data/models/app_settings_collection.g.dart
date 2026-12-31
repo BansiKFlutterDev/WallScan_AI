@@ -1,7 +1,12 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'app_settings_collection.dart';
 
+// **************************************************************************
+// IsarCollectionGenerator
+// **************************************************************************
 
+// coverage:ignore-file
 // ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetAppSettingsCollectionCollection on Isar {
@@ -28,13 +33,23 @@ const AppSettingsCollectionSchema = CollectionSchema(
       name: r'deviceScanCount',
       type: IsarType.long,
     ),
-    r'lidarAssist': PropertySchema(
+    r'lastScanResetAt': PropertySchema(
       id: 3,
+      name: r'lastScanResetAt',
+      type: IsarType.dateTime,
+    ),
+    r'lidarAssist': PropertySchema(
+      id: 4,
       name: r'lidarAssist',
       type: IsarType.bool,
     ),
+    r'onboardingCompleted': PropertySchema(
+      id: 5,
+      name: r'onboardingCompleted',
+      type: IsarType.bool,
+    ),
     r'useMetricUnits': PropertySchema(
-      id: 4,
+      id: 6,
       name: r'useMetricUnits',
       type: IsarType.bool,
     ),
@@ -74,8 +89,10 @@ void _appSettingsCollectionSerialize(
   writer.writeBool(offsets[0], object.autoAlignGrid);
   writer.writeString(offsets[1], object.deviceId);
   writer.writeLong(offsets[2], object.deviceScanCount);
-  writer.writeBool(offsets[3], object.lidarAssist);
-  writer.writeBool(offsets[4], object.useMetricUnits);
+  writer.writeDateTime(offsets[3], object.lastScanResetAt);
+  writer.writeBool(offsets[4], object.lidarAssist);
+  writer.writeBool(offsets[5], object.onboardingCompleted);
+  writer.writeBool(offsets[6], object.useMetricUnits);
 }
 
 AppSettingsCollection _appSettingsCollectionDeserialize(
@@ -89,8 +106,10 @@ AppSettingsCollection _appSettingsCollectionDeserialize(
   object.deviceId = reader.readString(offsets[1]);
   object.deviceScanCount = reader.readLong(offsets[2]);
   object.id = id;
-  object.lidarAssist = reader.readBool(offsets[3]);
-  object.useMetricUnits = reader.readBool(offsets[4]);
+  object.lastScanResetAt = reader.readDateTime(offsets[3]);
+  object.lidarAssist = reader.readBool(offsets[4]);
+  object.onboardingCompleted = reader.readBool(offsets[5]);
+  object.useMetricUnits = reader.readBool(offsets[6]);
   return object;
 }
 
@@ -108,8 +127,12 @@ P _appSettingsCollectionDeserializeProp<P>(
     case 2:
       return (reader.readLong(offset)) as P;
     case 3:
-      return (reader.readBool(offset)) as P;
+      return (reader.readDateTime(offset)) as P;
     case 4:
+      return (reader.readBool(offset)) as P;
+    case 5:
+      return (reader.readBool(offset)) as P;
+    case 6:
       return (reader.readBool(offset)) as P;
     default:
       throw IsarError('Unknown property with id $propertyId');
@@ -244,90 +267,6 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
-  idEqualTo(Id value) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'id', value: value),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
-  idGreaterThan(Id value, {bool include = false}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.greaterThan(
-          include: include,
-          property: r'id',
-          value: value,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
-  idLessThan(Id value, {bool include = false}) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.lessThan(
-          include: include,
-          property: r'id',
-          value: value,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
-  idBetween(
-    Id lower,
-    Id upper, {
-    bool includeLower = true,
-    bool includeUpper = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.between(
-          property: r'id',
-          lower: lower,
-          includeLower: includeLower,
-          upper: upper,
-          includeUpper: includeUpper,
-        ),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
-  lidarAssistEqualTo(bool value) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'lidarAssist', value: value),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
   deviceIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -336,6 +275,170 @@ extension AppSettingsCollectionQueryFilter
           value: value,
           caseSensitive: caseSensitive,
         ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdGreaterThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdBetween(
+    String lower,
+    String upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'deviceId',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdStartsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdEndsWith(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdContains(String value, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdMatches(String pattern, {bool caseSensitive = true}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'deviceId',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdIsEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'deviceId', value: ''),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceIdIsNotEmpty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'deviceId', value: ''),
       );
     });
   }
@@ -416,6 +519,174 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
+  idEqualTo(Id value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  idGreaterThan(Id value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  idLessThan(Id value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  idBetween(
+    Id lower,
+    Id upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  lastScanResetAtEqualTo(DateTime value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'lastScanResetAt', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  lastScanResetAtGreaterThan(DateTime value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'lastScanResetAt',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  lastScanResetAtLessThan(DateTime value, {bool include = false}) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'lastScanResetAt',
+          value: value,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  lastScanResetAtBetween(
+    DateTime lower,
+    DateTime upper, {
+    bool includeLower = true,
+    bool includeUpper = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'lastScanResetAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  lidarAssistEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'lidarAssist', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  onboardingCompletedEqualTo(bool value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'onboardingCompleted', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
   useMetricUnitsEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
@@ -458,20 +729,6 @@ extension AppSettingsCollectionQuerySortBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByLidarAssist() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'lidarAssist', Sort.asc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByLidarAssistDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'lidarAssist', Sort.desc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
   sortByDeviceId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deviceId', Sort.asc);
@@ -496,6 +753,48 @@ extension AppSettingsCollectionQuerySortBy
   sortByDeviceScanCountDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deviceScanCount', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByLastScanResetAt() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastScanResetAt', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByLastScanResetAtDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastScanResetAt', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByLidarAssist() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lidarAssist', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByLidarAssistDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lidarAssist', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByOnboardingCompleted() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'onboardingCompleted', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  sortByOnboardingCompletedDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'onboardingCompleted', Sort.desc);
     });
   }
 
@@ -531,34 +830,6 @@ extension AppSettingsCollectionQuerySortThenBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenById() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'id', Sort.asc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByIdDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'id', Sort.desc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByLidarAssist() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'lidarAssist', Sort.asc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByLidarAssistDesc() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'lidarAssist', Sort.desc);
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
   thenByDeviceId() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'deviceId', Sort.asc);
@@ -587,6 +858,62 @@ extension AppSettingsCollectionQuerySortThenBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenById() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'id', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByIdDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'id', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByLastScanResetAt() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastScanResetAt', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByLastScanResetAtDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lastScanResetAt', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByLidarAssist() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lidarAssist', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByLidarAssistDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'lidarAssist', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByOnboardingCompleted() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'onboardingCompleted', Sort.asc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
+  thenByOnboardingCompletedDesc() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addSortBy(r'onboardingCompleted', Sort.desc);
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
   thenByUseMetricUnits() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'useMetricUnits', Sort.asc);
@@ -611,13 +938,6 @@ extension AppSettingsCollectionQueryWhereDistinct
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
-  distinctByLidarAssist() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'lidarAssist');
-    });
-  }
-
-  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
   distinctByDeviceId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'deviceId', caseSensitive: caseSensitive);
@@ -628,6 +948,27 @@ extension AppSettingsCollectionQueryWhereDistinct
   distinctByDeviceScanCount() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'deviceScanCount');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
+  distinctByLastScanResetAt() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lastScanResetAt');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
+  distinctByLidarAssist() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'lidarAssist');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
+  distinctByOnboardingCompleted() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addDistinctBy(r'onboardingCompleted');
     });
   }
 
@@ -659,13 +1000,6 @@ extension AppSettingsCollectionQueryProperty
     });
   }
 
-  QueryBuilder<AppSettingsCollection, bool, QQueryOperations>
-  lidarAssistProperty() {
-    return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'lidarAssist');
-    });
-  }
-
   QueryBuilder<AppSettingsCollection, String, QQueryOperations>
   deviceIdProperty() {
     return QueryBuilder.apply(this, (query) {
@@ -677,6 +1011,27 @@ extension AppSettingsCollectionQueryProperty
   deviceScanCountProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'deviceScanCount');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, DateTime, QQueryOperations>
+  lastScanResetAtProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lastScanResetAt');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, bool, QQueryOperations>
+  lidarAssistProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'lidarAssist');
+    });
+  }
+
+  QueryBuilder<AppSettingsCollection, bool, QQueryOperations>
+  onboardingCompletedProperty() {
+    return QueryBuilder.apply(this, (query) {
+      return query.addPropertyName(r'onboardingCompleted');
     });
   }
 

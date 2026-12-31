@@ -102,12 +102,12 @@ class AppLocalizations {
   );
 
   String get onboarding3Title => _t(
-    'Offline-First Archive',
-    'ऑफलाइन-फर्स्ट संग्रह',
+    'Private Local Archive',
+    'निजी स्थानीय संग्रह',
   );
   String get onboarding3Subtitle => _t(
-    '100% On-Device',
-    '100% आपके डिवाइस पर सुरक्षित',
+    'History Stored On-Device',
+    'इतिहास डिवाइस पर सुरक्षित',
   );
   String get onboarding3Badge => _t('PRIVATE', 'निजी');
   String get onboarding3Headline => _t(
@@ -182,8 +182,8 @@ class AppLocalizations {
     'आपके फ़िल्टर से कोई स्कैन मेल नहीं खाता',
   );
   String get noSavedInspectionsBody => _t(
-    'Capture or import a wall photo, run offline AI analysis, and tap Save Scan.',
-    'दीवार की फोटो लें या चुनें, ऑफलाइन AI विश्लेषण चलाएं और स्कैन सहेजें।',
+    'Capture or import a wall photo, run AI analysis, and tap Save Scan.',
+    'दीवार की फोटो लें या चुनें, AI विश्लेषण चलाएं और स्कैन सहेजें।',
   );
   String get noMatchingScansBody => _t(
     'Try clearing your search or selecting All.',
@@ -210,16 +210,16 @@ class AppLocalizations {
 
   String get gallerySelectionTitle => _t('Gallery Selection', 'गैलरी चयन');
   String get gallerySelectionSubtitle => _t(
-    'Select a real wall photo for offline AI analysis',
-    'ऑफलाइन AI विश्लेषण के लिए दीवार की असली फोटो चुनें',
+    'Select a real wall photo for AI analysis',
+    'AI विश्लेषण के लिए दीवार की असली फोटो चुनें',
   );
   String get devicePhotoLibrary => _t(
     'Device Photo Library',
     'डिवाइस फोटो लाइब्रेरी',
   );
   String get galleryOfflineTag => _t(
-    'JPG / PNG · Processed 100% offline',
-    'JPG / PNG · 100% ऑफलाइन प्रोसेसिंग',
+    'JPG / PNG · Private local history after analysis',
+    'JPG / PNG · विश्लेषण के बाद निजी स्थानीय इतिहास',
   );
   String get chooseFromGallery => _t(
     'Choose from Gallery',
@@ -314,8 +314,8 @@ class AppLocalizations {
     'स्कैन सीमा पूरी हो गई',
   );
   String get dailyLimitReachedBody => _t(
-    'This device has used all 5 included AI scans.',
-    'इस डिवाइस ने सभी 5 शामिल AI स्कैन का उपयोग कर लिया है।',
+    'You have used all 5 free AI scans included for today. The quota resets automatically tomorrow.',
+    'आज के सभी 5 निःशुल्क AI स्कैन उपयोग हो गए हैं। यह दैनिक सीमा कल अपने आप रीसेट हो जाएगी।',
   );
   String get noInternetTitle => _t(
     'No Internet Connection',

@@ -7,6 +7,7 @@ import '../../../../core/routes/app_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../features/settings/data/repositories/isar_settings_repository.dart';
 import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../bloc/onboarding_cubit.dart';
@@ -33,22 +34,27 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     super.dispose();
   }
 
-  void _goToHome(BuildContext context) {
+  Future<void> _goToHome(BuildContext context) async {
+    try {
+      await SettingsRepository().markOnboardingCompleted();
+    } catch (_) {
+    }
+    if (!context.mounted) return;
     Navigator.of(context).pushReplacementNamed(AppRoutes.home);
   }
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final screenHeight = MediaQuery.sizeOf(context).height;
-    final heroHeight = (screenHeight * 0.50).clamp(320.0, 470.0);
+    final mediaSize = MediaQuery.sizeOf(context);
+    final heroHeight = (mediaSize.height * 0.46).clamp(300.0, 460.0);
+    final ringSize = (mediaSize.width * 0.52).clamp(150.0, 210.0);
 
     return BlocProvider(
       create: (_) => OnboardingCubit(),
       child: BlocBuilder<OnboardingCubit, OnboardingState>(
         builder: (context, state) {
           final l10n = context.l10n;
-          final step = state.steps[state.currentPage];
           final (
             reticleTitle,
             reticleSubtitle,
@@ -100,7 +106,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             context.read<OnboardingCubit>().setPage(index);
                           },
                           itemBuilder: (context, index) {
-                            return _OnboardingHeroVisual(stepIndex: index);
+                            return _OnboardingHeroVisual(
+                              stepIndex: index,
+                              ringSize: ringSize,
+                            );
                           },
                         ),
                         IgnorePointer(
@@ -243,12 +252,16 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     children: [
                                       Text(
                                         reticleTitle,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
                                         style: textTheme.titleLarge?.copyWith(
                                           color: AppColors.onPrimary,
                                         ),
                                       ),
                                       Text(
                                         reticleSubtitle,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
                                         style: AppTheme.monoSm(
                                           color: AppColors.electricTeal,
                                         ),
@@ -256,21 +269,28 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     ],
                                   ),
                                 ),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: AppSpacing.gutterSm,
-                                    vertical: 4,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: AppColors.turquoise,
-                                    borderRadius: BorderRadius.circular(
-                                      AppRadii.full,
+                                Flexible(
+                                  child: Container(
+                                    margin: const EdgeInsets.only(
+                                      left: AppSpacing.gutterSm,
                                     ),
-                                  ),
-                                  child: Text(
-                                    reticleBadge,
-                                    style: textTheme.labelSmall?.copyWith(
-                                      color: AppColors.onTurquoise,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: AppSpacing.gutterSm,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppColors.turquoise,
+                                      borderRadius: BorderRadius.circular(
+                                        AppRadii.full,
+                                      ),
+                                    ),
+                                    child: Text(
+                                      reticleBadge,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: textTheme.labelSmall?.copyWith(
+                                        color: AppColors.onTurquoise,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -293,9 +313,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Column(
+                          Flexible(
+                            child: SingleChildScrollView(
+                              child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
@@ -334,7 +356,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 ),
                               ),
                             ],
+                              ),
+                            ),
                           ),
+                          const Spacer(),
                           NavyPrimaryButton(
                             label: state.isLastPage
                                 ? l10n.getStarted
@@ -369,9 +394,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 }
 
 class _OnboardingHeroVisual extends StatelessWidget {
-  const _OnboardingHeroVisual({required this.stepIndex});
+  const _OnboardingHeroVisual({required this.stepIndex, required this.ringSize});
 
   final int stepIndex;
+  final double ringSize;
 
   @override
   Widget build(BuildContext context) {
@@ -405,10 +431,10 @@ class _OnboardingHeroVisual extends StatelessWidget {
             painter: BlueprintGridPainter(cellSize: 28, opacity: 0.14),
           ),
           Align(
-            alignment: const Alignment(0, -0.18),
+            alignment: const Alignment(0, -0.30),
             child: Container(
-              width: 190,
-              height: 190,
+              width: ringSize,
+              height: ringSize,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: AppColors.electricTeal.withValues(alpha: 0.09),
@@ -419,8 +445,8 @@ class _OnboardingHeroVisual extends StatelessWidget {
               ),
               child: Center(
                 child: Container(
-                  width: 132,
-                  height: 132,
+                  width: ringSize * 0.70,
+                  height: ringSize * 0.70,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     color: AppColors.navyDeep.withValues(alpha: 0.55),
@@ -431,7 +457,7 @@ class _OnboardingHeroVisual extends StatelessWidget {
                   ),
                   child: Icon(
                     icon,
-                    size: 58,
+                    size: ringSize * 0.30,
                     color: AppColors.electricTeal,
                   ),
                 ),
