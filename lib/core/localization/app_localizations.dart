@@ -314,8 +314,8 @@ class AppLocalizations {
     'स्कैन सीमा पूरी हो गई',
   );
   String get dailyLimitReachedBody => _t(
-    'You have used all 5 free AI scans included for today. The quota resets automatically tomorrow.',
-    'आज के सभी 5 निःशुल्क AI स्कैन उपयोग हो गए हैं। यह दैनिक सीमा कल अपने आप रीसेट हो जाएगी।',
+    'This device has already used all 5 included AI scans. The device limit does not reset.',
+    'इस डिवाइस ने अपने सभी 5 शामिल AI स्कैन उपयोग कर लिए हैं। यह डिवाइस सीमा रीसेट नहीं होती।',
   );
   String get noInternetTitle => _t(
     'No Internet Connection',

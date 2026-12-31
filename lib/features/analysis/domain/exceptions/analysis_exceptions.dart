@@ -1,7 +1,7 @@
 class AnalysisLimitReachedException implements Exception {
   const AnalysisLimitReachedException([
     this.message =
-        'Daily AI scan limit reached. Your free scans reset automatically tomorrow.',
+        'This device has already used all 5 included AI scans. The limit does not reset.',
   ]);
 
   final String message;

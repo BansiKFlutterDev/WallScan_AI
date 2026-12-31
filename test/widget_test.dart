@@ -109,6 +109,18 @@ class _InMemorySettingsRepository extends SettingsRepository {
   }
 }
 
+class _FakeQuotaStore implements DeviceQuotaStore {
+  QuotaSnapshot? snapshot;
+
+  @override
+  Future<QuotaSnapshot?> read() async => snapshot;
+
+  @override
+  Future<void> write({required int count, required String deviceId}) async {
+    snapshot = QuotaSnapshot(count: count, deviceId: deviceId);
+  }
+}
+
 AppSettingsCollection _settingsWith({
   required int scanCount,
   required DateTime resetAt,
@@ -343,46 +355,65 @@ void main() {
     await cubit.close();
   });
 
-  test('Device scan limit resets to a fresh 5 scans on a new day', () async {
-    final exhaustedYesterday = _settingsWith(
+  test('Device scan limit never resets once 5 scans are used', () async {
+    final exhaustedDevice = _settingsWith(
       scanCount: 5,
-      resetAt: DateTime.now().subtract(const Duration(days: 1)),
+      resetAt: DateTime.now().subtract(const Duration(days: 30)),
     );
-    final repo = _InMemorySettingsRepository(exhaustedYesterday);
+    final repo = _InMemorySettingsRepository(exhaustedDevice);
+    final quotaStore = _FakeQuotaStore()
+      ..snapshot = const QuotaSnapshot(count: 5, deviceId: 'test-device');
     final service = DeviceScanLimitService(
       settingsRepository: repo,
+      quotaStore: quotaStore,
       deviceIdFetcher: () async => 'test-device',
     );
 
-    expect(await service.canScan(), isTrue);
-    expect(await service.getUsedScans(), 0);
-    expect(await service.getRemainingScans(), 5);
-
-    await service.recordCompletedScan();
-    expect(await service.getUsedScans(), 1);
-    expect(await service.getRemainingScans(), 4);
-    expect(exhaustedYesterday.lastScanResetAt.day, DateTime.now().day);
+    expect(await service.canScan(), isFalse);
+    expect(await service.getUsedScans(), 5);
+    expect(await service.getRemainingScans(), 0);
   });
 
-  test('Device scan limit blocks after 5 successful scans on the same day', () async {
+  test('Device scan limit restores an exhausted quota after reinstall', () async {
+    final freshInstall = _settingsWith(
+      scanCount: 0,
+      resetAt: DateTime.now(),
+    );
+    final repo = _InMemorySettingsRepository(freshInstall);
+    final quotaStore = _FakeQuotaStore()
+      ..snapshot = const QuotaSnapshot(count: 5, deviceId: 'test-device');
+    final service = DeviceScanLimitService(
+      settingsRepository: repo,
+      quotaStore: quotaStore,
+      deviceIdFetcher: () async => 'test-device',
+    );
+
+    expect(await service.getUsedScans(), 5);
+    expect(await service.canScan(), isFalse);
+    expect(freshInstall.deviceScanCount, 5);
+  });
+
+  test('Device scan limit counts successful scans into durable storage', () async {
     final settings = _settingsWith(
       scanCount: 0,
       resetAt: DateTime.now(),
     );
     final repo = _InMemorySettingsRepository(settings);
+    final quotaStore = _FakeQuotaStore();
     final service = DeviceScanLimitService(
       settingsRepository: repo,
+      quotaStore: quotaStore,
       deviceIdFetcher: () async => 'test-device',
     );
 
-    for (var i = 0; i < 5; i++) {
-      expect(await service.canScan(), isTrue);
-      await service.recordCompletedScan();
-    }
+    expect(await service.canScan(), isTrue);
+    await service.recordCompletedScan();
 
-    expect(await service.canScan(), isFalse);
-    expect(await service.getRemainingScans(), 0);
-    expect(await service.getUsedScans(), 5);
+    expect(await service.getUsedScans(), 1);
+    expect(await service.getRemainingScans(), 4);
+    expect(settings.deviceScanCount, 1);
+    expect(quotaStore.snapshot?.count, 1);
+    expect(quotaStore.snapshot?.deviceId, 'test-device');
   });
 
   testWidgets('WallScanApp renders Splash and navigates to Onboarding', (
