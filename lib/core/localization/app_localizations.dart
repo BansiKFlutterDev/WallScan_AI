@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// App localization supporting English (`en`) and Hindi (`hi`).
 class AppLocalizations {
   const AppLocalizations(this.locale);
 
@@ -26,7 +25,6 @@ class AppLocalizations {
 
   String _t(String en, String hi) => isHindi ? hi : en;
 
-  // Language names
   String get languageLabel => _t('Language', 'भाषा');
   String get languageSubtitle => _t(
     'Choose English or Hindi for the app',
@@ -36,11 +34,9 @@ class AppLocalizations {
   String get hindi => 'हिंदी';
   String get currentLanguageShort => _t('EN', 'हिं');
 
-  // Navigation
   String get navHome => _t('Home', 'होम');
   String get navHistory => _t('History', 'इतिहास');
 
-  // Common
   String get retry => _t('Retry', 'पुनः प्रयास करें');
   String get cancel => _t('Cancel', 'रद्द करें');
   String get delete => _t('Delete', 'हटाएं');
@@ -53,7 +49,6 @@ class AppLocalizations {
   String get active => _t('ACTIVE', 'सक्रिय');
   String get queued => _t('QUEUED', 'कतार में');
 
-  // Splash Screen
   String get splashTagline => _t(
     'Next-generation architectural surface diagnostics',
     'आधुनिक दीवार सतह निरीक्षण प्रणाली',
@@ -66,7 +61,6 @@ class AppLocalizations {
   String get calibrating => _t('CALIBRATING', 'कैलिब्रेट हो रहा है');
   String get initializeStudio => _t('Initialize Studio', 'स्टूडियो शुरू करें');
 
-  // Onboarding
   String get skip => _t('Skip', 'छोड़ें');
   String get continueText => _t('Continue', 'जारी रखें');
   String get getStarted => _t('Get Started', 'शुरू करें');
@@ -125,7 +119,6 @@ class AppLocalizations {
     'लॉगिन या क्लाउड अकाउंट की आवश्यकता नहीं है। अपने इतिहास से कभी भी पुराने स्कैन देखें।',
   );
 
-  // Home Dashboard
   String get offlineArchiveBadge => _t(
     'OFFLINE-FIRST · ON-DEVICE ARCHIVE',
     'ऑफलाइन-फर्स्ट · डिवाइस संग्रह',
@@ -145,7 +138,6 @@ class AppLocalizations {
   );
   String get scanWallNow => _t('Scan Wall Now', 'अभी दीवार स्कैन करें');
 
-  // Shortcuts & Stats
   String get cracks => _t('Cracks', 'दरारें');
   String get spalling => _t('Spalling', 'पपड़ी');
   String get corrosion => _t('Corrosion', 'जंग');
@@ -166,7 +158,6 @@ class AppLocalizations {
     'निरीक्षण शुरू करने के लिए "अभी दीवार स्कैन करें" दबाएं या गैलरी से फोटो चुनें।',
   );
 
-  // Scan History
   String get scanHistoryTitle => _t('Scan History', 'स्कैन इतिहास');
   String savedLocalInspections(int count) => _t(
     '$count Saved Inspections',
@@ -217,7 +208,6 @@ class AppLocalizations {
   );
   String scoreLabel(int score) => _t('Score $score', 'स्कोर $score');
 
-  // Gallery Selection
   String get gallerySelectionTitle => _t('Gallery Selection', 'गैलरी चयन');
   String get gallerySelectionSubtitle => _t(
     'Select a real wall photo for offline AI analysis',
@@ -262,7 +252,6 @@ class AppLocalizations {
     'केवल दृश्य सतह मूल्यांकन। यह छिपी क्षति, पाइप, वायरिंग या संरचनात्मक सुरक्षा का पता नहीं लगाता।',
   );
 
-  // Camera Scanner
   String get liveCameraReady => _t(
     'LIVE CAMERA · READY',
     'लाइव कैमरा · तैयार',
@@ -288,7 +277,6 @@ class AppLocalizations {
     'लाइव वॉल कैमरा शुरू हो रहा है...',
   );
 
-  // Image Preview
   String get capturePreview => _t('Capture Preview', 'कैप्चर प्रीव्यू');
   String get wallLocationLabel => _t(
     'Wall Location Label',
@@ -309,7 +297,6 @@ class AppLocalizations {
   String get retake => _t('Retake', 'दोबारा लें');
   String get analyzeWall => _t('Analyze Wall', 'दीवार का विश्लेषण करें');
 
-  // Analysis Loading
   String get analysisComplete => _t(
     'Wall Analysis Complete',
     'दीवार विश्लेषण पूर्ण',
@@ -356,7 +343,6 @@ class AppLocalizations {
     'निदान परिणाम देखें',
   );
 
-  // Scan Results & Details
   String get scanResultsTitle => _t('Scan Results', 'स्कैन परिणाम');
   String get noScanData => _t(
     'No scan data provided.',
@@ -374,7 +360,6 @@ class AppLocalizations {
   String get severityHigh => _t('High', 'उच्च');
   String get severityModerate => _t('Moderate', 'मध्यम');
 
-  // Profile & Theme
   String get profileTitle => _t('Profile', 'प्रोफ़ाइल');
   String get profileSubtitle => _t(
     'Inspector dashboard, theme & language',
@@ -393,7 +378,6 @@ class AppLocalizations {
   String get lightThemeLabel => _t('White', 'सफ़ेद');
   String get darkThemeLabel => _t('Black', 'काला');
 
-  // About & Privacy
   String get aboutPrivacyTitle => _t('About & Privacy', 'परिचय और गोपनीयता');
   String get aboutBrandSubtitle => _t(
     'AI wall surface inspection powered by Gemini Flash with local on-device history storage.',
@@ -436,7 +420,6 @@ class AppLocalizations {
     'स्कैन रिकॉर्ड, फोटो और PDF रिपोर्ट केवल आपके डिवाइस के निजी स्टोरेज में सहेजे जाते हैं।',
   );
 
-  // Safety & Disclosures
   String get safetyDisclaimer => _t(
     'WallScan AI inspects visible wall surfaces only. It does not detect hidden structural damage, internal pipes, or electrical wiring, and does not certify structural safety.',
     'WallScan AI केवल दिखाई देने वाली दीवार की सतहों का निरीक्षण करता है। यह छिपी हुई संरचनात्मक क्षति, आंतरिक पाइप या बिजली की वायरिंग का पता नहीं लगाता और न ही संरचनात्मक सुरक्षा को प्रमाणित करता है।',
@@ -446,7 +429,6 @@ class AppLocalizations {
     'सैंपल डेमो विश्लेषण · केवल दिखाई देने वाली सतह',
   );
 
-  // Scan Results Detailed
   String detectedAreasCount(int count) => _t(
     '$count DETECTED AREAS',
     '$count पहचाने गए क्षेत्र',
@@ -495,7 +477,6 @@ class AppLocalizations {
   );
   String get inspect => _t('Inspect', 'जांचें');
 
-  // Scan Details Detailed
   String get analysisConfidenceLabel => _t(
     'Analysis Confidence',
     'विश्लेषण विश्वास',
@@ -509,7 +490,6 @@ class AppLocalizations {
     'रखरखाव सुझाव',
   );
 
-  // Camera Scanner Controls & States
   String get closeScanner => _t('Close scanner', 'स्कैनर बंद करें');
   String get toggleFlash => _t('Toggle flash', 'फ्लैश चालू/बंद');
   String get switchCamera => _t('Switch camera', 'कैमरा बदलें');
@@ -526,7 +506,6 @@ class AppLocalizations {
   );
   String get retryCamera => _t('Retry Camera', 'कैमरा पुनः प्रयास करें');
 
-  // Analysis Pass Labels
   String get passComplete => _t('ANALYSIS · COMPLETE', 'विश्लेषण · पूर्ण');
   String get passAssessment => _t(
     'PASS 3/3 · ASSESSMENT',
@@ -538,7 +517,6 @@ class AppLocalizations {
     'चरण 1/3 · तैयारी',
   );
 
-  // Dynamic Label Helpers
   String localizeScanMode(String mode) {
     switch (mode) {
       case 'Standard AI':

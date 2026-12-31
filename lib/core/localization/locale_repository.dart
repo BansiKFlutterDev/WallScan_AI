@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 
-/// Persists the selected app locale ('en' or 'hi') locally using path_provider.
 class LocaleRepository {
   static const String _fileName = 'wallscan_locale.txt';
   static const List<String> supportedCodes = ['en', 'hi'];
@@ -23,7 +22,6 @@ class LocaleRepository {
         }
       }
     } catch (_) {
-      // Fallback to English if local storage cannot be read.
     }
     return const Locale('en');
   }
@@ -36,7 +34,6 @@ class LocaleRepository {
       final file = await _getFile();
       await file.writeAsString(code, flush: true);
     } catch (_) {
-      // Keep UI responsive if disk write fails.
     }
   }
 }

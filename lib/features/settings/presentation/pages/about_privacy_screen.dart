@@ -11,8 +11,6 @@ import '../../../../core/theme/theme_cubit.dart';
 import '../../../home/presentation/bloc/home_cubit.dart';
 import '../../../scan_result/data/repositories/isar_scan_repository.dart';
 
-/// Profile & Preferences Screen opened from the Home profile avatar.
-/// Shows inspector totals, theme (White/Black), and language (EN/HI).
 class AboutPrivacyScreen extends StatelessWidget {
   const AboutPrivacyScreen({super.key});
 
@@ -55,7 +53,6 @@ class _ProfileView extends StatelessWidget {
             AppSpacing.gutterXl,
           ),
           children: [
-            // Header
             Row(
               children: [
                 GestureDetector(
@@ -85,7 +82,6 @@ class _ProfileView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.gutterXl),
 
-            // Profile Header Card
             Container(
               padding: const EdgeInsets.all(AppSpacing.gutterXl),
               decoration: BoxDecoration(
@@ -172,7 +168,6 @@ class _ProfileView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.gutterXl),
 
-            // Total Stats Section
             Text(l10n.overviewStats, style: textTheme.titleLarge),
             const SizedBox(height: AppSpacing.gutterSm),
             BlocBuilder<HomeCubit, HomeState>(
@@ -231,11 +226,9 @@ class _ProfileView extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.gutterXl),
 
-            // Theme Switcher Card (White / Black)
             _ThemeCard(cardBg: cardBg, cardBorder: cardBorder),
             const SizedBox(height: AppSpacing.gutterLg),
 
-            // Language Switcher Card (English / Hindi)
             _LanguageCard(cardBg: cardBg, cardBorder: cardBorder),
           ],
         ),

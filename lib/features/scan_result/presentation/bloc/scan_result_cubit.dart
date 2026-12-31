@@ -102,7 +102,6 @@ class ScanResultCubit extends Cubit<ScanResultState> {
       try {
         await scanRepository.updateScan(updatedScan);
       } catch (_) {
-        // Keep UI responsive; repository error handled on explicit save.
       }
     }
   }

@@ -42,7 +42,6 @@ class WallIssue extends Equatable {
   final String probableCause;
   final List<String> repairSteps;
 
-  /// Normalized bounding box coordinates in [0.0, 1.0] relative to original image.
   final double? bboxLeft;
   final double? bboxTop;
   final double? bboxRight;

@@ -13,7 +13,6 @@ import '../../../scan_result/data/repositories/isar_scan_repository.dart';
 import '../../../scan_result/domain/entities/wall_scan.dart';
 import '../bloc/scan_history_cubit.dart';
 
-/// Scan History Screen matching Stitch `ScanHistory.html`, backed by Isar.
 class ScanHistoryScreen extends StatelessWidget {
   const ScanHistoryScreen({super.key, this.showBottomNav = true});
 
@@ -122,7 +121,6 @@ class _ScanHistoryView extends StatelessWidget {
                 120,
               ),
               children: [
-                // Header
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -191,7 +189,6 @@ class _ScanHistoryView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterLg),
 
-                // Search Bar
                 TextField(
                   onChanged: (value) =>
                       context.read<ScanHistoryCubit>().setSearchQuery(value),
@@ -223,7 +220,6 @@ class _ScanHistoryView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterMd),
 
-                // Filter Chips
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
                   child: Row(

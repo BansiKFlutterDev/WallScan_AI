@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Centralized color tokens from the WallScan AI Google Stitch Design System.
 abstract final class AppColors {
-  // Primary & Navy Surfaces
   static const Color primary = Color(0xFF0A192F);
   static const Color onPrimary = Color(0xFFFFFFFF);
   static const Color primaryContainer = Color(0xFF112240);
@@ -12,7 +10,6 @@ abstract final class AppColors {
   static const Color navySurface = Color(0xFF112240);
   static const Color navyElevated = Color(0xFF1A3055);
 
-  // Teal & Turquoise Accents
   static const Color secondary = Color(0xFF0F766E);
   static const Color onSecondary = Color(0xFFFFFFFF);
   static const Color secondaryContainer = Color(0xFFCCFBF1);
@@ -27,7 +24,6 @@ abstract final class AppColors {
   static const Color electricTeal = Color(0xFF00E5CC);
   static const Color onElectricTeal = Color(0xFF042220);
 
-  // Light Content Surfaces
   static const Color surface = Color(0xFFF7F9FC);
   static const Color onSurface = Color(0xFF0A192F);
   static const Color surfaceDim = Color(0xFFE2E8F0);
@@ -42,7 +38,6 @@ abstract final class AppColors {
   static const Color outline = Color(0xFF64748B);
   static const Color outlineVariant = Color(0xFFCBD5E1);
 
-  // Semantic Severity Status
   static const Color error = Color(0xFFDC2626);
   static const Color onError = Color(0xFFFFFFFF);
   static const Color errorContainer = Color(0xFFFEE2E2);

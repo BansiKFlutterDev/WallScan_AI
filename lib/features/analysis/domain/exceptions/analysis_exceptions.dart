@@ -1,4 +1,3 @@
-/// Pure-Dart domain exceptions for wall surface analysis.
 class AnalysisLimitReachedException implements Exception {
   const AnalysisLimitReachedException([
     this.message = 'Daily AI scan limit reached. Please try again later.',

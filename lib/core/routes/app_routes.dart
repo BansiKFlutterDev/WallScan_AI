@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// Named routes for all 12 WallScan AI screens.
 abstract final class AppRoutes {
   static const String splash = '/';
   static const String onboarding = '/onboarding';
@@ -15,7 +14,6 @@ abstract final class AppRoutes {
   static const String aboutPrivacy = '/about-privacy';
 }
 
-/// Smooth surface-enter page transition matching Stitch motion specs (240ms).
 Route<T> buildAppRoute<T>(Widget page, RouteSettings settings) {
   return PageRouteBuilder<T>(
     settings: settings,

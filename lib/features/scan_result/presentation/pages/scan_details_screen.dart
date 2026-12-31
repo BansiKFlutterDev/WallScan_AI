@@ -11,7 +11,6 @@ import '../../domain/entities/wall_issue.dart';
 import '../../domain/entities/wall_scan.dart';
 import '../bloc/scan_result_cubit.dart';
 
-/// Scan Details (Issue Breakdown) Screen matching Stitch `IssueDetails.html`.
 class ScanDetailsScreen extends StatelessWidget {
   const ScanDetailsScreen({
     super.key,

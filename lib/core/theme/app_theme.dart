@@ -4,7 +4,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'app_colors.dart';
 import 'app_spacing.dart';
 
-/// Centralized ThemeData and typography tokens for WallScan AI.
 abstract final class AppTheme {
   static ThemeData get lightTheme {
     final baseTextTheme = GoogleFonts.instrumentSansTextTheme();
@@ -284,7 +283,6 @@ abstract final class AppTheme {
     );
   }
 
-  /// Tabular monospace style for telemetry, measurements, and scan IDs.
   static TextStyle monoMd({Color color = AppColors.onSurface}) =>
       GoogleFonts.sourceCodePro(
         fontSize: 13,
@@ -305,7 +303,6 @@ abstract final class AppTheme {
       );
 }
 
-/// Convenience BuildContext getters for adaptive Light (White) & Dark (Black) surfaces.
 extension AppThemeX on BuildContext {
   bool get isDarkTheme => Theme.of(this).brightness == Brightness.dark;
   Color get scaffoldBg =>

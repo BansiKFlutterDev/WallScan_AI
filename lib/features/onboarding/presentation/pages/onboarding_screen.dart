@@ -11,7 +11,6 @@ import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../bloc/onboarding_cubit.dart';
 
-/// Onboarding Screen matching Stitch `Onboarding.html`.
 class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -84,7 +83,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             backgroundColor: context.scaffoldBg,
             body: Column(
               children: [
-                // Architectural Wall Photography Hero
                 SizedBox(
                   height: heroHeight,
                   width: double.infinity,
@@ -105,7 +103,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             return _OnboardingHeroVisual(stepIndex: index);
                           },
                         ),
-                        // Gradient scrim
                         IgnorePointer(
                           child: Container(
                             decoration: BoxDecoration(
@@ -121,7 +118,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           ),
                         ),
-                        // Top Bar
                         SafeArea(
                           bottom: false,
                           child: Padding(
@@ -200,7 +196,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                             ),
                           ),
                         ),
-                        // Spatial Mapping Glassmorphic Reticle
                         Positioned(
                           left: AppSpacing.pageMargin,
                           right: AppSpacing.pageMargin,
@@ -288,7 +283,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                   ),
                 ),
 
-                // Editorial Introduction & Action
                 Expanded(
                   child: SafeArea(
                     top: false,
@@ -304,7 +298,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // Step Indicators
                               Row(
                                 children: List.generate(state.steps.length, (
                                   index,
@@ -411,7 +404,6 @@ class _OnboardingHeroVisual extends StatelessWidget {
           const CustomPaint(
             painter: BlueprintGridPainter(cellSize: 28, opacity: 0.14),
           ),
-          // Ambient electric-teal glow behind centerpiece icon
           Align(
             alignment: const Alignment(0, -0.18),
             child: Container(

@@ -30,7 +30,6 @@ class LocaleState extends Equatable {
   List<Object?> get props => [locale, isLoaded];
 }
 
-/// Manages active app language (English or Hindi) with local persistence.
 class LocaleCubit extends Cubit<LocaleState> {
   LocaleCubit({LocaleRepository? repository})
     : _repository = repository ?? LocaleRepository(),

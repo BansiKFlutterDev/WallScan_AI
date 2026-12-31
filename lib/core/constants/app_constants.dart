@@ -1,4 +1,3 @@
-/// Application-wide constants and AI safety disclosures.
 abstract final class AppConstants {
   static const String appName = 'WallScan AI';
   static const String appVersion = '1.0.0';

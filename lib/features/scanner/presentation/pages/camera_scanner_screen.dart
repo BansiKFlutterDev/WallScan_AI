@@ -12,10 +12,6 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../bloc/scanner_cubit.dart';
 
-/// Live in-app Camera Scanner Screen matching Stitch `CameraScanner.html`.
-///
-/// Uses the official Flutter `camera` package directly inside WallScan AI
-/// instead of launching the external system camera app.
 class CameraScannerScreen extends StatelessWidget {
   const CameraScannerScreen({super.key, this.initialMode});
 
@@ -109,7 +105,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       try {
         await waitForInit;
       } catch (_) {
-        // Ignore initialization errors before tearing down.
       }
     }
     try {
@@ -118,13 +113,10 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         await controller.setFlashMode(FlashMode.off);
       }
     } catch (_) {
-      // Ignore flash reset errors while tearing down.
     }
     try {
       await controller.dispose();
     } catch (_) {
-      // Ignore CameraX releaseFlutterSurfaceTexture IllegalStateException
-      // when disposing a controller whose preview surface never initialized.
     }
   }
 
@@ -247,7 +239,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         try {
           await controller.setFlashMode(FlashMode.off);
         } catch (_) {
-          // Some front cameras do not support setting flash mode.
         }
       }
 
@@ -380,7 +371,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         await controller.pausePreview();
       }
     } catch (_) {
-      // Ignore pause/flash errors before navigating.
     }
 
     if (!mounted) return;
@@ -420,7 +410,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         await controller.pausePreview();
       }
     } catch (_) {
-      // Ignore preview pause errors.
     }
 
     if (!mounted) return;
@@ -474,7 +463,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
           body: Stack(
             fit: StackFit.expand,
             children: [
-              // Live camera preview or dark architectural backdrop
               if (hasLivePreview)
                 _FullScreenCameraPreview(controller: controller)
               else ...[
@@ -496,7 +484,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                 ),
               ],
 
-              // Subtle vignette so HUD controls stay readable over bright walls
               IgnorePointer(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
@@ -519,7 +506,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Top Futuristic Camera HUD
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
                         AppSpacing.pageMargin,
@@ -619,7 +605,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                       ),
                     ),
 
-                    // Center Calibration Frame / Loading / Error State
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -757,7 +742,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                       ),
                     ),
 
-                    // Bottom Camera Controls & Capture Deck
                     Padding(
                       padding: const EdgeInsets.fromLTRB(
                         AppSpacing.pageMargin,
@@ -881,7 +865,6 @@ class _FullScreenCameraPreview extends StatelessWidget {
       return Center(child: CameraPreview(controller));
     }
 
-    // CameraPreview reports landscape sensor dimensions; swap for portrait UI.
     final isPortrait =
         MediaQuery.orientationOf(context) == Orientation.portrait;
     final width = isPortrait ? previewSize.height : previewSize.width;

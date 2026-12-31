@@ -4,7 +4,6 @@ import 'package:path_provider/path_provider.dart';
 import '../../features/scan_result/data/models/wall_scan_collection.dart';
 import '../../features/settings/data/models/app_settings_collection.dart';
 
-/// Manages the local Isar database instance for offline-first persistence.
 class IsarService {
   IsarService._();
 

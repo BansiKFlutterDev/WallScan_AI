@@ -10,7 +10,6 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../bloc/scanner_cubit.dart';
 
-/// Gallery Image Selection Screen aligned with the WallScan AI Stitch system.
 class GallerySelectionScreen extends StatelessWidget {
   const GallerySelectionScreen({super.key, this.scanMode = 'Standard AI'});
 
@@ -72,7 +71,6 @@ class _GallerySelectionView extends StatelessWidget {
                 AppSpacing.gutterXl,
               ),
               children: [
-                // Header
                 Row(
                   children: [
                     GestureDetector(
@@ -111,7 +109,6 @@ class _GallerySelectionView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterXl),
 
-                // Device Gallery Picker Hero Card
                 Container(
                   padding: const EdgeInsets.all(AppSpacing.gutterXl),
                   decoration: BoxDecoration(
@@ -183,7 +180,6 @@ class _GallerySelectionView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterXl),
 
-                // Supported Classes & Capture Guidance Card
                 Container(
                   padding: const EdgeInsets.all(AppSpacing.gutterLg),
                   decoration: BoxDecoration(

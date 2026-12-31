@@ -14,7 +14,6 @@ import '../../../scan_result/data/repositories/isar_scan_repository.dart';
 import '../../../scan_result/domain/entities/wall_scan.dart';
 import '../bloc/home_cubit.dart';
 
-/// Home Dashboard matching Stitch `HomeDashboard.html`, backed by Isar.
 class HomeDashboardScreen extends StatelessWidget {
   const HomeDashboardScreen({
     super.key,
@@ -103,7 +102,6 @@ class _HomeDashboardView extends StatelessWidget {
                   120,
                 ),
                 children: [
-                  // Welcome Header
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -111,28 +109,6 @@ class _HomeDashboardView extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            // Row(
-                            //   children: [
-                            //     Container(
-                            //       width: 8,
-                            //       height: 8,
-                            //       decoration: const BoxDecoration(
-                            //         shape: BoxShape.circle,
-                            //         color: AppColors.secondary,
-                            //       ),
-                            //     ),
-                            //     const SizedBox(width: 6),
-                            //     // Flexible(
-                            //     //   child: Text(
-                            //     //     l10n.offlineArchiveBadge,
-                            //     //     style: AppTheme.monoSm(
-                            //     //       color: AppColors.secondary,
-                            //     //     ),
-                            //     //     overflow: TextOverflow.ellipsis,
-                            //     //   ),
-                            //     // ),
-                            //   ],
-                            // ),
 
                             const SizedBox(height: AppSpacing.gutterXs),
                             Text(
@@ -143,7 +119,6 @@ class _HomeDashboardView extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: AppSpacing.gutterSm),
-                      // Quick EN / हिं Language Toggle Pill
                       BlocBuilder<LocaleCubit, LocaleState>(
                         builder: (context, localeState) {
                           return InkWell(
@@ -239,7 +214,6 @@ class _HomeDashboardView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.gutterXl),
 
-                  // Oversized Premium Scan Wall Hero Card
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(AppRadii.xxl),
@@ -374,7 +348,6 @@ class _HomeDashboardView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.gutterXl),
 
-                  // Quick Inspection Shortcuts
                   Row(
                     children: [
                       Expanded(
@@ -427,7 +400,6 @@ class _HomeDashboardView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.gutterXl),
 
-                  // Visual Statistics Bento (Live Isar Counts)
                   Row(
                     children: [
                       Expanded(
@@ -457,7 +429,6 @@ class _HomeDashboardView extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.gutterXl),
 
-                  // Recent Inspections Header
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [

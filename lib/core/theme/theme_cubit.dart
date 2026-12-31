@@ -31,7 +31,6 @@ class ThemeState extends Equatable {
   List<Object?> get props => [themeMode, isLoaded];
 }
 
-/// Manages Black (Dark) and White (Light) theme with on-device persistence.
 class ThemeCubit extends Cubit<ThemeState> {
   ThemeCubit() : super(const ThemeState());
 
@@ -57,7 +56,6 @@ class ThemeCubit extends Cubit<ThemeState> {
         return;
       }
     } catch (_) {
-      // Fallback to light theme on read error.
     }
     if (isClosed) return;
     emit(state.copyWith(isLoaded: true));
@@ -74,7 +72,6 @@ class ThemeCubit extends Cubit<ThemeState> {
         flush: true,
       );
     } catch (_) {
-      // Keep UI state responsive if persistence fails.
     }
   }
 

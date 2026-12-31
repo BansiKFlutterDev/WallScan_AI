@@ -11,8 +11,6 @@ import '../../../../core/constants/app_constants.dart';
 import '../../../scan_result/domain/entities/wall_issue.dart';
 import '../../../scan_result/domain/entities/wall_scan.dart';
 
-/// Generates and shares local PDF inspection reports using real saved scan data,
-/// including both the original wall image and the detection overlay image.
 class PdfReportService {
   const PdfReportService();
 
@@ -51,7 +49,6 @@ class PdfReportService {
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(28),
         build: (context) => [
-          // Header Banner
           pw.Container(
             padding: const pw.EdgeInsets.all(18),
             decoration: pw.BoxDecoration(
@@ -109,7 +106,6 @@ class PdfReportService {
           ),
           pw.SizedBox(height: 14),
 
-          // Inspection Limitations & Disclaimer
           pw.Container(
             padding: const pw.EdgeInsets.all(12),
             decoration: pw.BoxDecoration(
@@ -127,7 +123,6 @@ class PdfReportService {
           ),
           pw.SizedBox(height: 16),
 
-          // Original & Detection Overlay Images
           if (originalImage != null) ...[
             pw.Row(
               crossAxisAlignment: pw.CrossAxisAlignment.start,
@@ -190,7 +185,6 @@ class PdfReportService {
             pw.SizedBox(height: 16),
           ],
 
-          // Preliminary Assessment Summary
           pw.Container(
             padding: const pw.EdgeInsets.all(14),
             decoration: pw.BoxDecoration(

@@ -4,11 +4,6 @@ import '../../features/settings/data/repositories/isar_settings_repository.dart'
 import '../config/private_scan_config.dart';
 import 'env_config.dart';
 
-/// Enforces a total scan limit per device using `persistent_device_id`
-/// and local Isar persistence.
-///
-/// The limit is configured via `.env` (`MAX_DEVICE_SCANS=5`) or `--dart-define`,
-/// keeping the configuration out of committed source code.
 class DeviceScanLimitService {
   DeviceScanLimitService({
     SettingsRepository? settingsRepository,
@@ -35,7 +30,6 @@ class DeviceScanLimitService {
         return id.trim();
       }
     } catch (_) {
-      // Fallback safely on unsupported platforms/tests.
     }
     return 'local-device';
   }

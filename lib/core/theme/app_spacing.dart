@@ -1,4 +1,3 @@
-/// Centralized spacing and shape radius tokens from DESIGN.md.
 abstract final class AppSpacing {
   static const double gutterXs = 4.0;
   static const double gutterSm = 8.0;

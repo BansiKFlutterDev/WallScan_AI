@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-/// Draws the subtle electric-teal architectural blueprint grid used across Stitch hero panels.
 class BlueprintGridPainter extends CustomPainter {
   const BlueprintGridPainter({this.cellSize = 32.0, this.opacity = 0.14});
 
@@ -32,7 +31,6 @@ class BlueprintGridPainter extends CustomPainter {
   }
 }
 
-/// Renders a local wall image file and safely handles missing/deleted files.
 class WallImageView extends StatelessWidget {
   const WallImageView({
     super.key,

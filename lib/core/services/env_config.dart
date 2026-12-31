@@ -1,9 +1,5 @@
 import 'package:flutter/services.dart' show rootBundle;
 
-/// Lightweight `.env` loader using Flutter's bundled assets (no extra package).
-///
-/// Values passed via `--dart-define` / `--dart-define-from-file` still take
-/// priority over entries read from `.env`.
 abstract final class EnvConfig {
   static final Map<String, String> _values = <String, String>{};
 
@@ -27,7 +23,6 @@ abstract final class EnvConfig {
         }
       }
     } catch (_) {
-      // Keep app startup safe if `.env` is absent (e.g., when using --dart-define).
     }
   }
 

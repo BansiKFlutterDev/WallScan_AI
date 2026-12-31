@@ -14,7 +14,6 @@ import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../bloc/scanner_cubit.dart';
 
-/// Image Preview Screen matching Stitch `ImagePreview.html`.
 class ImagePreviewScreen extends StatefulWidget {
   const ImagePreviewScreen({super.key, required this.args});
 
@@ -58,7 +57,6 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
         setState(() => _imageDimensions = dims);
       }
     } catch (_) {
-      // Keep UI clean if image metadata cannot be read.
     }
   }
 
@@ -161,7 +159,6 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Top Bar
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -183,7 +180,6 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       ],
                     ),
 
-                    // Oversized Wall Preview & AI Pre-Flight Card
                     Expanded(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(
@@ -352,7 +348,6 @@ class _ImagePreviewScreenState extends State<ImagePreviewScreen> {
                       ),
                     ),
 
-                    // Touch-Friendly Dual Action Bar
                     Row(
                       children: [
                         Expanded(

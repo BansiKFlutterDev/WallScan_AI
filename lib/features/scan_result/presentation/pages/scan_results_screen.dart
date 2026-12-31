@@ -15,8 +15,6 @@ import '../../domain/entities/wall_issue.dart';
 import '../../domain/entities/wall_scan.dart';
 import '../bloc/scan_result_cubit.dart';
 
-/// Scan Results Screen matching Stitch `ScanResults.html`,
-/// rendering detection bounding boxes, local persistence, and PDF export.
 class ScanResultsScreen extends StatelessWidget {
   const ScanResultsScreen({super.key, this.scan});
 
@@ -210,7 +208,6 @@ class _ScanResultsView extends StatelessWidget {
                 AppSpacing.gutterXl,
               ),
               children: [
-                // Top Contextual Header
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -256,7 +253,6 @@ class _ScanResultsView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterLg),
 
-                // Visual Centerpiece: Annotated Wall Inspection Image with Real Bounding Boxes
                 Container(
                   height: 360,
                   decoration: BoxDecoration(
@@ -320,7 +316,6 @@ class _ScanResultsView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterXl),
 
-                // Condition Summary Card
                 Container(
                   padding: const EdgeInsets.all(AppSpacing.gutterXl),
                   decoration: BoxDecoration(
@@ -442,7 +437,6 @@ class _ScanResultsView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterLg),
 
-                // Honest AI Safety & Limitations Notice
                 Container(
                   padding: const EdgeInsets.all(AppSpacing.gutterMd),
                   decoration: BoxDecoration(
@@ -475,7 +469,6 @@ class _ScanResultsView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSpacing.gutterXl),
 
-                // Detected Issues Section
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [

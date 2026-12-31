@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 
-/// Primary turquoise-to-electric-teal gradient CTA button matching Stitch.
 class TurquoiseCtaButton extends StatelessWidget {
   const TurquoiseCtaButton({
     super.key,
@@ -87,7 +86,6 @@ class TurquoiseCtaButton extends StatelessWidget {
   }
 }
 
-/// Deep midnight navy primary button used on light surfaces (e.g. Onboarding, Results).
 class NavyPrimaryButton extends StatelessWidget {
   const NavyPrimaryButton({
     super.key,

@@ -6,7 +6,6 @@ import '../../domain/entities/wall_scan.dart';
 import '../../domain/repositories/scan_repository.dart';
 import '../models/wall_scan_collection.dart';
 
-/// Isar-backed implementation of [ScanRepository] for offline-first persistence.
 class IsarScanRepository implements ScanRepository {
   IsarScanRepository({
     IsarService? isarService,

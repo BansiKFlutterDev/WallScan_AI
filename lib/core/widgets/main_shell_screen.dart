@@ -6,8 +6,6 @@ import '../../features/scan_history/presentation/pages/scan_history_screen.dart'
 import '../routes/app_routes.dart';
 import 'floating_bottom_nav.dart';
 
-/// Persistent tab shell hosting Home and History using
-/// `persistent_bottom_nav_bar` while preserving the floating navy pill UI.
 class MainShellScreen extends StatefulWidget {
   const MainShellScreen({super.key, this.initialIndex = 0});
 

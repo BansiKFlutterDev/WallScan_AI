@@ -107,8 +107,6 @@ class AnalysisCubit extends Cubit<AnalysisState> {
         languageCode: languageCode,
         onProgress: (progress, label) {
           if (isClosed) return;
-      await _scanLimitService.recordCompletedScan();
-      if (isClosed) return;
           emit(
             AnalysisState(
               progress: progress,

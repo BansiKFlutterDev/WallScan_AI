@@ -7,9 +7,6 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import 'blueprint_grid_painter.dart';
 
-/// Renders a wall inspection image with bounding boxes and optional markers
-/// mapped strictly onto the image's **actual rendered rectangle** inside
-/// `BoxFit.contain`, preventing distortion or boxes spilling into letterbox bars.
 class AnnotatedWallImage extends StatefulWidget {
   const AnnotatedWallImage({
     super.key,
@@ -72,7 +69,6 @@ class _AnnotatedWallImageState extends State<AnnotatedWallImage> {
         }
       },
       onError: (_, _) {
-        // Keep null so fallback uses container bounds safely.
       },
     );
     _imageStream = stream;

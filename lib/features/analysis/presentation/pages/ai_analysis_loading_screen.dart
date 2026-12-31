@@ -11,8 +11,6 @@ import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../../../scanner/presentation/bloc/scanner_cubit.dart';
 import '../bloc/analysis_cubit.dart';
 
-/// AI Analysis Loading Screen matching Stitch `AiAnalysisLoading.html`
-/// using genuine on-device wall analysis progress.
 class AiAnalysisLoadingScreen extends StatefulWidget {
   const AiAnalysisLoadingScreen({super.key, required this.args});
 
@@ -153,7 +151,6 @@ class _AiAnalysisLoadingScreenState extends State<AiAnalysisLoadingScreen>
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      // Top Neural Telemetry Header
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -216,7 +213,6 @@ class _AiAnalysisLoadingScreenState extends State<AiAnalysisLoadingScreen>
                         ],
                       ),
 
-                      // Wall Photo with Animated Scanning Laser
                       Expanded(
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -339,7 +335,6 @@ class _AiAnalysisLoadingScreenState extends State<AiAnalysisLoadingScreen>
                           ),
                         )
                       else ...[
-                        // Genuine Progress Stages Card
                         Container(
                           padding: const EdgeInsets.all(AppSpacing.gutterLg),
                           decoration: BoxDecoration(

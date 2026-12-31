@@ -1,12 +1,7 @@
-// GENERATED CODE - DO NOT MODIFY BY HAND
 
 part of 'app_settings_collection.dart';
 
-// **************************************************************************
-// IsarCollectionGenerator
-// **************************************************************************
 
-// coverage:ignore-file
 // ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetAppSettingsCollectionCollection on Isar {
@@ -23,19 +18,19 @@ const AppSettingsCollectionSchema = CollectionSchema(
       name: r'autoAlignGrid',
       type: IsarType.bool,
     ),
-    r'lidarAssist': PropertySchema(
+    r'deviceId': PropertySchema(
       id: 1,
-      name: r'lidarAssist',
-      type: IsarType.bool,
+      name: r'deviceId',
+      type: IsarType.string,
     ),
-    r'rewardCoins': PropertySchema(
+    r'deviceScanCount': PropertySchema(
       id: 2,
-      name: r'rewardCoins',
+      name: r'deviceScanCount',
       type: IsarType.long,
     ),
-    r'rewardEnabled': PropertySchema(
+    r'lidarAssist': PropertySchema(
       id: 3,
-      name: r'rewardEnabled',
+      name: r'lidarAssist',
       type: IsarType.bool,
     ),
     r'useMetricUnits': PropertySchema(
@@ -66,6 +61,7 @@ int _appSettingsCollectionEstimateSize(
   Map<Type, List<int>> allOffsets,
 ) {
   var bytesCount = offsets.last;
+  bytesCount += 3 + object.deviceId.length * 3;
   return bytesCount;
 }
 
@@ -76,9 +72,9 @@ void _appSettingsCollectionSerialize(
   Map<Type, List<int>> allOffsets,
 ) {
   writer.writeBool(offsets[0], object.autoAlignGrid);
-  writer.writeBool(offsets[1], object.lidarAssist);
-  writer.writeLong(offsets[2], object.rewardCoins);
-  writer.writeBool(offsets[3], object.rewardEnabled);
+  writer.writeString(offsets[1], object.deviceId);
+  writer.writeLong(offsets[2], object.deviceScanCount);
+  writer.writeBool(offsets[3], object.lidarAssist);
   writer.writeBool(offsets[4], object.useMetricUnits);
 }
 
@@ -90,10 +86,10 @@ AppSettingsCollection _appSettingsCollectionDeserialize(
 ) {
   final object = AppSettingsCollection();
   object.autoAlignGrid = reader.readBool(offsets[0]);
+  object.deviceId = reader.readString(offsets[1]);
+  object.deviceScanCount = reader.readLong(offsets[2]);
   object.id = id;
-  object.lidarAssist = reader.readBool(offsets[1]);
-  object.rewardCoins = reader.readLong(offsets[2]);
-  object.rewardEnabled = reader.readBool(offsets[3]);
+  object.lidarAssist = reader.readBool(offsets[3]);
   object.useMetricUnits = reader.readBool(offsets[4]);
   return object;
 }
@@ -108,7 +104,7 @@ P _appSettingsCollectionDeserializeProp<P>(
     case 0:
       return (reader.readBool(offset)) as P;
     case 1:
-      return (reader.readBool(offset)) as P;
+      return (reader.readString(offset)) as P;
     case 2:
       return (reader.readLong(offset)) as P;
     case 3:
@@ -332,10 +328,14 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
-  rewardCoinsEqualTo(int value) {
+  deviceIdEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'rewardCoins', value: value),
+        FilterCondition.equalTo(
+          property: r'deviceId',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
       );
     });
   }
@@ -345,12 +345,25 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
-  rewardCoinsGreaterThan(int value, {bool include = false}) {
+  deviceScanCountEqualTo(int value) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'deviceScanCount', value: value),
+      );
+    });
+  }
+
+  QueryBuilder<
+    AppSettingsCollection,
+    AppSettingsCollection,
+    QAfterFilterCondition
+  >
+  deviceScanCountGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
         FilterCondition.greaterThan(
           include: include,
-          property: r'rewardCoins',
+          property: r'deviceScanCount',
           value: value,
         ),
       );
@@ -362,12 +375,12 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
-  rewardCoinsLessThan(int value, {bool include = false}) {
+  deviceScanCountLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
         FilterCondition.lessThan(
           include: include,
-          property: r'rewardCoins',
+          property: r'deviceScanCount',
           value: value,
         ),
       );
@@ -379,7 +392,7 @@ extension AppSettingsCollectionQueryFilter
     AppSettingsCollection,
     QAfterFilterCondition
   >
-  rewardCoinsBetween(
+  deviceScanCountBetween(
     int lower,
     int upper, {
     bool includeLower = true,
@@ -388,25 +401,12 @@ extension AppSettingsCollectionQueryFilter
     return QueryBuilder.apply(this, (query) {
       return query.addFilterCondition(
         FilterCondition.between(
-          property: r'rewardCoins',
+          property: r'deviceScanCount',
           lower: lower,
           includeLower: includeLower,
           upper: upper,
           includeUpper: includeUpper,
         ),
-      );
-    });
-  }
-
-  QueryBuilder<
-    AppSettingsCollection,
-    AppSettingsCollection,
-    QAfterFilterCondition
-  >
-  rewardEnabledEqualTo(bool value) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(
-        FilterCondition.equalTo(property: r'rewardEnabled', value: value),
       );
     });
   }
@@ -472,30 +472,30 @@ extension AppSettingsCollectionQuerySortBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByRewardCoins() {
+  sortByDeviceId() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardCoins', Sort.asc);
+      return query.addSortBy(r'deviceId', Sort.asc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByRewardCoinsDesc() {
+  sortByDeviceIdDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardCoins', Sort.desc);
+      return query.addSortBy(r'deviceId', Sort.desc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByRewardEnabled() {
+  sortByDeviceScanCount() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardEnabled', Sort.asc);
+      return query.addSortBy(r'deviceScanCount', Sort.asc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  sortByRewardEnabledDesc() {
+  sortByDeviceScanCountDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardEnabled', Sort.desc);
+      return query.addSortBy(r'deviceScanCount', Sort.desc);
     });
   }
 
@@ -559,30 +559,30 @@ extension AppSettingsCollectionQuerySortThenBy
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByRewardCoins() {
+  thenByDeviceId() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardCoins', Sort.asc);
+      return query.addSortBy(r'deviceId', Sort.asc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByRewardCoinsDesc() {
+  thenByDeviceIdDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardCoins', Sort.desc);
+      return query.addSortBy(r'deviceId', Sort.desc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByRewardEnabled() {
+  thenByDeviceScanCount() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardEnabled', Sort.asc);
+      return query.addSortBy(r'deviceScanCount', Sort.asc);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QAfterSortBy>
-  thenByRewardEnabledDesc() {
+  thenByDeviceScanCountDesc() {
     return QueryBuilder.apply(this, (query) {
-      return query.addSortBy(r'rewardEnabled', Sort.desc);
+      return query.addSortBy(r'deviceScanCount', Sort.desc);
     });
   }
 
@@ -618,16 +618,16 @@ extension AppSettingsCollectionQueryWhereDistinct
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
-  distinctByRewardCoins() {
+  distinctByDeviceId({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'rewardCoins');
+      return query.addDistinctBy(r'deviceId', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<AppSettingsCollection, AppSettingsCollection, QDistinct>
-  distinctByRewardEnabled() {
+  distinctByDeviceScanCount() {
     return QueryBuilder.apply(this, (query) {
-      return query.addDistinctBy(r'rewardEnabled');
+      return query.addDistinctBy(r'deviceScanCount');
     });
   }
 
@@ -666,17 +666,17 @@ extension AppSettingsCollectionQueryProperty
     });
   }
 
-  QueryBuilder<AppSettingsCollection, int, QQueryOperations>
-  rewardCoinsProperty() {
+  QueryBuilder<AppSettingsCollection, String, QQueryOperations>
+  deviceIdProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'rewardCoins');
+      return query.addPropertyName(r'deviceId');
     });
   }
 
-  QueryBuilder<AppSettingsCollection, bool, QQueryOperations>
-  rewardEnabledProperty() {
+  QueryBuilder<AppSettingsCollection, int, QQueryOperations>
+  deviceScanCountProperty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addPropertyName(r'rewardEnabled');
+      return query.addPropertyName(r'deviceScanCount');
     });
   }
 

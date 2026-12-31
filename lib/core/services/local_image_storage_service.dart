@@ -2,8 +2,6 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
-/// Persists captured/selected wall images in the app's local documents directory
-/// so image paths remain valid across app restarts.
 class LocalImageStorageService {
   const LocalImageStorageService();
 
@@ -36,7 +34,6 @@ class LocalImageStorageService {
         await file.delete();
       }
     } catch (_) {
-      // Ignore cleanup errors for missing or read-only files.
     }
   }
 }

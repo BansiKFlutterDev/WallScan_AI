@@ -7,8 +7,6 @@ import '../theme/app_spacing.dart';
 
 enum NavTab { home, history }
 
-/// Refined floating midnight navy navigation bar with an elevated center scan
-/// orb, aligned with WallScan AI's centralized dark navy & teal theme.
 class FloatingBottomNav extends StatelessWidget {
   const FloatingBottomNav({
     super.key,
@@ -60,7 +58,6 @@ class FloatingBottomNav extends StatelessWidget {
                 alignment: Alignment.bottomCenter,
                 clipBehavior: Clip.none,
                 children: [
-                  // Floating Midnight Navy Pill Bar
                   Container(
                     height: _barHeight,
                     decoration: BoxDecoration(
@@ -115,7 +112,6 @@ class FloatingBottomNav extends StatelessWidget {
                     ),
                   ),
 
-                  // Elevated Center Scan Orb
                   Positioned(
                     top: 0,
                     child: _CenterScanOrb(

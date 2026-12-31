@@ -11,7 +11,6 @@ import '../../../../core/widgets/blueprint_grid_painter.dart';
 import '../../../../core/widgets/turquoise_cta_button.dart';
 import '../bloc/splash_cubit.dart';
 
-/// Splash Screen matching Stitch `SplashScreen.html`.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -52,7 +51,6 @@ class _SplashScreenState extends State<SplashScreen>
         backgroundColor: AppColors.navyDeep,
         body: Stack(
           children: [
-            // Gradient backdrop
             Container(
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
@@ -66,13 +64,11 @@ class _SplashScreenState extends State<SplashScreen>
                 ),
               ),
             ),
-            // Architectural blueprint grid
             const Positioned.fill(
               child: CustomPaint(
                 painter: BlueprintGridPainter(cellSize: 32, opacity: 0.14),
               ),
             ),
-            // Ambient glow
             Positioned(
               top: MediaQuery.sizeOf(context).height * 0.22,
               left: 0,
@@ -104,7 +100,6 @@ class _SplashScreenState extends State<SplashScreen>
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    // Top Telemetry Header
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -152,7 +147,6 @@ class _SplashScreenState extends State<SplashScreen>
                       ],
                     ),
 
-                    // Center Brand Mark & Concentric Precision Rings
                     Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
@@ -250,7 +244,6 @@ class _SplashScreenState extends State<SplashScreen>
                       ],
                     ),
 
-                    // Bottom Initialization & Launch CTA
                     BlocBuilder<SplashCubit, SplashState>(
                       builder: (context, state) {
                         final isReady = state.status == SplashStatus.ready;
@@ -349,7 +342,6 @@ class _BrandReticlePainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
 
-    // 4 Corner brackets
     canvas.drawPath(
       Path()
         ..moveTo(12 * s, 18 * s)
@@ -379,7 +371,6 @@ class _BrandReticlePainter extends CustomPainter {
       cornerPaint,
     );
 
-    // Architectural wall outline
     final wallPaint = Paint()
       ..color = AppColors.onPrimary
       ..strokeWidth = 2.2
@@ -396,7 +387,6 @@ class _BrandReticlePainter extends CustomPainter {
       wallPaint,
     );
 
-    // Center axis & scan line
     canvas.drawLine(
       Offset(32 * s, 18 * s),
       Offset(32 * s, 44 * s),

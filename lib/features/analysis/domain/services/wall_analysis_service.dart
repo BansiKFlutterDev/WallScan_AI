@@ -5,8 +5,6 @@ typedef AnalysisProgressCallback = void Function(
   String stageLabel,
 );
 
-/// Domain contract for on-device visible wall surface analysis.
-/// Real or future AI models implement this interface without changing UI/BLoCs.
 abstract class WallAnalysisService {
   Future<WallScan> analyzeWallSurface({
     required String imagePath,
