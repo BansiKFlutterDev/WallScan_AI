@@ -260,6 +260,18 @@ class AppLocalizations {
     'CAMERA UNAVAILABLE',
     'कैमरा उपलब्ध नहीं',
   );
+  String get cameraNotLoading => _t(
+    'Camera is not loading. Check camera access and try again.',
+    'कैमरा लोड नहीं हो रहा है। कैमरा अनुमति जाँचें और पुनः प्रयास करें।',
+  );
+  String get cameraPermissionNeeded => _t(
+    'Allow camera access to use the scanner.',
+    'स्कैनर का उपयोग करने के लिए कैमरा अनुमति दें।',
+  );
+  String get cameraPermissionTitle => _t(
+    'Camera permission needed',
+    'कैमरा अनुमति आवश्यक',
+  );
   String get initializingCamera => _t(
     'INITIALIZING CAMERA',
     'कैमरा शुरू हो रहा है',
@@ -496,14 +508,6 @@ class AppLocalizations {
   String get openGallery => _t('Open gallery', 'गैलरी खोलें');
   String get toggleGrid => _t('Toggle grid overlay', 'ग्रिड चालू/बंद');
   String get preparingCamera => _t('Preparing Camera', 'कैमरा तैयार हो रहा है');
-  String get cameraAccessDenied => _t(
-    'Camera Access Denied',
-    'कैमरा अनुमति अस्वीकृत',
-  );
-  String get cameraInitFailed => _t(
-    'Camera Initialization Failed',
-    'कैमरा शुरू नहीं हो सका',
-  );
   String get retryCamera => _t('Retry Camera', 'कैमरा पुनः प्रयास करें');
 
   String get passComplete => _t('ANALYSIS · COMPLETE', 'विश्लेषण · पूर्ण');

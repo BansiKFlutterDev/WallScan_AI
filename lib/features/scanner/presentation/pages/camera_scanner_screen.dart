@@ -49,9 +49,8 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   int _initGeneration = 0;
   bool _isDisposed = false;
   bool _isNavigatingToPreview = false;
-  Timer? _permissionRetryTimer;
-  Timer? _errorSnackBarDebounce;
-  int _autoRetryAttempts = 0;
+  bool _hasShownPermissionNotice = false;
+  Future<void>? _cameraLifecycleTask;
 
   @override
   void initState() {
@@ -60,7 +59,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         _initializeCameras();
-        _schedulePermissionAutoRetry();
       }
     });
   }
@@ -68,8 +66,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   @override
   void dispose() {
     _isDisposed = true;
-    _permissionRetryTimer?.cancel();
-    _errorSnackBarDebounce?.cancel();
     _initGeneration++;
     WidgetsBinding.instance.removeObserver(this);
     final controller = _cameraController;
@@ -96,48 +92,27 @@ class _CameraScannerViewState extends State<_CameraScannerView>
     if (state == AppLifecycleState.inactive ||
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.detached) {
-      _disposeCameraController(notifyCubit: true);
+      _cameraLifecycleTask = (_cameraLifecycleTask ?? Future<void>.value())
+          .then((_) => _disposeCameraController(notifyCubit: true));
     } else if (state == AppLifecycleState.resumed && !_isNavigatingToPreview) {
-      _initializeCameraAtIndex(_selectedCameraIndex);
+      unawaited(_resumeCamera());
     }
   }
 
-  void _schedulePermissionAutoRetry() {
-    _permissionRetryTimer?.cancel();
-    _permissionRetryTimer = Timer.periodic(
-      const Duration(milliseconds: 1500),
-      (timer) {
-        if (_isDisposed || !mounted) {
-          timer.cancel();
-          return;
-        }
-        final cubit = context.read<ScannerCubit>();
-        if (cubit.state.isCameraReady) {
-          _autoRetryAttempts = 0;
-          timer.cancel();
-          return;
-        }
-        if (_isNavigatingToPreview || _activeInitFuture != null) return;
-        final hasRecoverableError =
-            cubit.state.isPermissionDenied ||
-            cubit.state.cameraErrorMessage != null;
-        if (!hasRecoverableError) return;
-        _autoRetryAttempts++;
-        if (_autoRetryAttempts > 6) {
-          timer.cancel();
-          return;
-        }
-        _initializeCameras();
-      },
-    );
+  Future<void> _resumeCamera() async {
+    final lifecycleTask = _cameraLifecycleTask;
+    if (lifecycleTask != null) await lifecycleTask;
+    if (_isDisposed || !mounted || _isNavigatingToPreview) return;
+    if (_activeInitFuture != null) return;
+    await _initializeCameraAtIndex(_selectedCameraIndex);
   }
 
   Future<void> _retryCameraNow() async {
-    _permissionRetryTimer?.cancel();
-    _autoRetryAttempts = 0;
-    await _initializeCameras();
+    _hasShownPermissionNotice = false;
+    final lifecycleTask = _cameraLifecycleTask;
+    if (lifecycleTask != null) await lifecycleTask;
     if (_isDisposed || !mounted) return;
-    _schedulePermissionAutoRetry();
+    await _initializeCameras();
   }
 
   Future<void> _safeDisposeController(
@@ -194,10 +169,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       if (_isDisposed || !mounted) return;
 
       if (cameras.isEmpty) {
-        cubit.setCameraError(
-          message:
-              'No camera detected on this device. You can select a wall photo from the gallery instead.',
-        );
+        cubit.setCameraError(message: context.l10n.cameraNotLoading);
         return;
       }
 
@@ -211,13 +183,12 @@ class _CameraScannerViewState extends State<_CameraScannerView>
     } on CameraException catch (e) {
       if (_isDisposed || !mounted) return;
       _handleCameraException(e);
-    } catch (_) {
+    } catch (error) {
       if (_isDisposed || !mounted) return;
       cubit.setCameraError(
-        message:
-            'Unable to access device cameras. Please retry or choose a photo from the gallery.',
+        message: context.l10n.cameraNotLoading,
+        isPermissionDenied: _isCameraPermissionDenied(error),
       );
-      _schedulePermissionAutoRetry();
     }
   }
 
@@ -289,6 +260,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
 
       _selectedCameraIndex = safeIndex;
       _cameraController = controller;
+      _hasShownPermissionNotice = false;
 
       cubit.setCameraReady(
         canSwitchCamera: _cameras.length > 1,
@@ -303,7 +275,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       await _safeDisposeController(controller);
       if (_isDisposed || !mounted || currentGen != _initGeneration) return;
       _handleCameraException(e);
-    } catch (_) {
+    } catch (error) {
       if (_activeInitFuture == initFuture) {
         _initializingController = null;
         _activeInitFuture = null;
@@ -311,35 +283,26 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       await _safeDisposeController(controller);
       if (_isDisposed || !mounted || currentGen != _initGeneration) return;
       cubit.setCameraError(
-        message:
-            'Camera failed to initialize. Please retry or select a wall photo from the gallery.',
+        message: context.l10n.cameraNotLoading,
+        isPermissionDenied: _isCameraPermissionDenied(error),
       );
-      _schedulePermissionAutoRetry();
     }
+  }
+
+  bool _isCameraPermissionDenied(Object error) {
+    final errorText = error.toString().toLowerCase();
+    return errorText.contains('accessdenied') ||
+        errorText.contains('accessrestricted') ||
+        errorText.contains('permission') ||
+        errorText.contains('denied');
   }
 
   void _handleCameraException(CameraException e) {
     if (!mounted) return;
-    final code = e.code.toLowerCase();
-    final desc = (e.description ?? '').toLowerCase();
-    final isDenied =
-        code.contains('accessdenied') ||
-        code.contains('accessrestricted') ||
-        code.contains('permission') ||
-        desc.contains('permission') ||
-        desc.contains('denied');
-
-    final message = isDenied
-        ? 'Camera permission is required to scan visible wall surfaces. Please allow camera access in your device settings and tap Retry.'
-        : (e.description?.isNotEmpty == true
-              ? e.description!
-              : 'Unable to initialize camera (${e.code}). Please try again.');
-
     context.read<ScannerCubit>().setCameraError(
-      message: message,
-      isPermissionDenied: isDenied,
+      message: context.l10n.cameraNotLoading,
+      isPermissionDenied: _isCameraPermissionDenied(e),
     );
-    _schedulePermissionAutoRetry();
   }
 
   Future<void> _toggleFlash() async {
@@ -493,7 +456,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       listenWhen: (prev, curr) =>
           (curr.errorMessage != null &&
               curr.errorMessage != prev.errorMessage) ||
-          curr.cameraErrorMessage != prev.cameraErrorMessage,
+          (curr.isPermissionDenied && !prev.isPermissionDenied),
       listener: (context, state) {
         final cubit = context.read<ScannerCubit>();
 
@@ -509,31 +472,24 @@ class _CameraScannerViewState extends State<_CameraScannerView>
           return;
         }
 
-        final cameraError = state.cameraErrorMessage;
-        _errorSnackBarDebounce?.cancel();
-        if (cameraError == null ||
-            state.isCameraReady ||
-            state.isPermissionDenied) {
-          return;
-        }
-        _errorSnackBarDebounce = Timer(
-          const Duration(milliseconds: 1200),
-          () {
-            if (_isDisposed || !mounted) return;
-            final current = context.read<ScannerCubit>().state;
-            if (current.isCameraReady || current.isPermissionDenied) return;
-            final persistentError = current.cameraErrorMessage;
-            if (persistentError == null || persistentError != cameraError) {
-              return;
-            }
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(persistentError),
-                behavior: SnackBarBehavior.floating,
+        if (state.isPermissionDenied && !_hasShownPermissionNotice) {
+          _hasShownPermissionNotice = true;
+          unawaited(
+            showDialog<void>(
+              context: context,
+              builder: (dialogContext) => AlertDialog(
+                title: Text(context.l10n.cameraPermissionTitle),
+                content: Text(context.l10n.cameraPermissionNeeded),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(dialogContext).pop(),
+                    child: Text(context.l10n.ok),
+                  ),
+                ],
               ),
-            );
-          },
-        );
+            ),
+          );
+        }
       },
       builder: (context, state) {
         final controller = _cameraController;
@@ -702,7 +658,6 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                               Flexible(
                                 child: SingleChildScrollView(
                                   child: _CameraErrorCard(
-                                    message: state.cameraErrorMessage!,
                                     isPermissionDenied:
                                         state.isPermissionDenied,
                                     onRetry: _retryCameraNow,
@@ -1019,12 +974,10 @@ class _CameraLoadingCard extends StatelessWidget {
 
 class _CameraErrorCard extends StatelessWidget {
   const _CameraErrorCard({
-    required this.message,
     required this.isPermissionDenied,
     required this.onRetry,
   });
 
-  final String message;
   final bool isPermissionDenied;
   final VoidCallback onRetry;
 
@@ -1061,16 +1014,14 @@ class _CameraErrorCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.gutterMd),
           Text(
-            isPermissionDenied
-                ? l10n.cameraAccessDenied
-                : l10n.cameraInitFailed,
+            l10n.cameraUnavailable,
             style: textTheme.titleLarge?.copyWith(color: AppColors.onPrimary),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: AppSpacing.gutterSm),
           Text(
-            message,
-            maxLines: 6,
+            l10n.cameraNotLoading,
+            maxLines: 3,
             overflow: TextOverflow.ellipsis,
             style: textTheme.bodyMedium?.copyWith(
               color: AppColors.onPrimaryContainer,
