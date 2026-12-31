@@ -113,6 +113,64 @@ class _ScanHistoryView extends StatelessWidget {
             final loaded = state as ScanHistoryLoaded;
             final scans = loaded.filteredScans;
 
+            if (scans.isEmpty) {
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.pageMargin,
+                      AppSpacing.gutterLg,
+                      AppSpacing.pageMargin,
+                      0,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                l10n.scanHistoryTitle,
+                                style: textTheme.displayLarge,
+                              ),
+                              Text(
+                                l10n.savedLocalInspections(
+                                  loaded.allScans.length,
+                                ),
+                                style: textTheme.bodyMedium,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 110),
+                        child: _HistoryEmptyState(
+                          hasSavedScans: loaded.allScans.isNotEmpty,
+                          onStartScan: () => Navigator.of(
+                            context,
+                            rootNavigator: true,
+                          ).pushNamed(AppRoutes.cameraScanner),
+                          onShowAll: () {
+                            context
+                                .read<ScanHistoryCubit>()
+                                .setSearchQuery('');
+                            context.read<ScanHistoryCubit>().setFilter(
+                              HistoryFilter.all,
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            }
+
             return ListView(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.pageMargin,
@@ -293,22 +351,7 @@ class _ScanHistoryView extends StatelessWidget {
                 ),
                 ],
 
-                if (scans.isEmpty)
-                  _HistoryEmptyState(
-                    hasSavedScans: loaded.allScans.isNotEmpty,
-                    onStartScan: () => Navigator.of(
-                      context,
-                      rootNavigator: true,
-                    ).pushNamed(AppRoutes.cameraScanner),
-                    onShowAll: () {
-                      context.read<ScanHistoryCubit>().setSearchQuery('');
-                      context.read<ScanHistoryCubit>().setFilter(
-                        HistoryFilter.all,
-                      );
-                    },
-                  )
-                else
-                  ...scans.map(
+                ...scans.map(
                     (scan) => Padding(
                       padding: const EdgeInsets.only(
                         bottom: AppSpacing.gutterMd,
@@ -393,13 +436,9 @@ class _HistoryEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final l10n = context.l10n;
-    final minHeight = (MediaQuery.sizeOf(context).height * 0.52).clamp(
-      280.0,
-      520.0,
-    );
 
     return Container(
-      constraints: BoxConstraints(minHeight: minHeight),
+      constraints: const BoxConstraints(maxWidth: 420),
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.gutterLg,
         vertical: AppSpacing.gutterXl,

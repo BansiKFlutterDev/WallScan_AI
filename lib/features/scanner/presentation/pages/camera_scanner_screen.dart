@@ -50,6 +50,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   bool _isDisposed = false;
   bool _isNavigatingToPreview = false;
   Timer? _permissionRetryTimer;
+  int _autoRetryAttempts = 0;
 
   @override
   void initState() {
@@ -102,7 +103,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   void _schedulePermissionAutoRetry() {
     _permissionRetryTimer?.cancel();
     _permissionRetryTimer = Timer.periodic(
-      const Duration(milliseconds: 1200),
+      const Duration(milliseconds: 1500),
       (timer) {
         if (_isDisposed || !mounted) {
           timer.cancel();
@@ -110,17 +111,31 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         }
         final cubit = context.read<ScannerCubit>();
         if (cubit.state.isCameraReady) {
+          _autoRetryAttempts = 0;
           timer.cancel();
           return;
         }
-        if (!cubit.state.isPermissionDenied ||
-            _isNavigatingToPreview ||
-            _activeInitFuture != null) {
+        if (_isNavigatingToPreview || _activeInitFuture != null) return;
+        final hasRecoverableError =
+            cubit.state.isPermissionDenied ||
+            cubit.state.cameraErrorMessage != null;
+        if (!hasRecoverableError) return;
+        _autoRetryAttempts++;
+        if (_autoRetryAttempts > 6) {
+          timer.cancel();
           return;
         }
         _initializeCameras();
       },
     );
+  }
+
+  Future<void> _retryCameraNow() async {
+    _permissionRetryTimer?.cancel();
+    _autoRetryAttempts = 0;
+    await _initializeCameras();
+    if (_isDisposed || !mounted) return;
+    _schedulePermissionAutoRetry();
   }
 
   Future<void> _safeDisposeController(
@@ -200,6 +215,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         message:
             'Unable to access device cameras. Please retry or choose a photo from the gallery.',
       );
+      _schedulePermissionAutoRetry();
     }
   }
 
@@ -296,6 +312,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
         message:
             'Camera failed to initialize. Please retry or select a wall photo from the gallery.',
       );
+      _schedulePermissionAutoRetry();
     }
   }
 
@@ -320,9 +337,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
       message: message,
       isPermissionDenied: isDenied,
     );
-    if (isDenied) {
-      _schedulePermissionAutoRetry();
-    }
+    _schedulePermissionAutoRetry();
   }
 
   Future<void> _toggleFlash() async {
@@ -650,13 +665,22 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             if (state.cameraErrorMessage != null)
-                              _CameraErrorCard(
-                                message: state.cameraErrorMessage!,
-                                isPermissionDenied: state.isPermissionDenied,
-                                onRetry: _initializeCameras,
+                              Flexible(
+                                child: SingleChildScrollView(
+                                  child: _CameraErrorCard(
+                                    message: state.cameraErrorMessage!,
+                                    isPermissionDenied:
+                                        state.isPermissionDenied,
+                                    onRetry: _retryCameraNow,
+                                  ),
+                                ),
                               )
                             else if (!hasLivePreview)
-                              const _CameraLoadingCard()
+                              Flexible(
+                                child: SingleChildScrollView(
+                                  child: const _CameraLoadingCard(),
+                                ),
+                              )
                             else
                               Flexible(
                                 child: AspectRatio(
@@ -766,6 +790,8 @@ class _CameraScannerViewState extends State<_CameraScannerView>
                                     : (state.cameraErrorMessage != null
                                           ? l10n.chooseGalleryBelow
                                           : l10n.startingCamera),
+                                maxLines: 3,
+                                overflow: TextOverflow.ellipsis,
                                 style: textTheme.labelMedium?.copyWith(
                                   color: AppColors.onPrimary,
                                 ),
@@ -1010,6 +1036,8 @@ class _CameraErrorCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.gutterSm),
           Text(
             message,
+            maxLines: 6,
+            overflow: TextOverflow.ellipsis,
             style: textTheme.bodyMedium?.copyWith(
               color: AppColors.onPrimaryContainer,
             ),
