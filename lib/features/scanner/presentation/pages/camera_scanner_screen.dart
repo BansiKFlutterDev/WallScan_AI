@@ -50,6 +50,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   bool _isDisposed = false;
   bool _isNavigatingToPreview = false;
   Timer? _permissionRetryTimer;
+  Timer? _errorSnackBarDebounce;
   int _autoRetryAttempts = 0;
 
   @override
@@ -68,6 +69,7 @@ class _CameraScannerViewState extends State<_CameraScannerView>
   void dispose() {
     _isDisposed = true;
     _permissionRetryTimer?.cancel();
+    _errorSnackBarDebounce?.cancel();
     _initGeneration++;
     WidgetsBinding.instance.removeObserver(this);
     final controller = _cameraController;
@@ -489,17 +491,49 @@ class _CameraScannerViewState extends State<_CameraScannerView>
 
     return BlocConsumer<ScannerCubit, ScannerState>(
       listenWhen: (prev, curr) =>
-          curr.errorMessage != null && curr.errorMessage != prev.errorMessage,
+          (curr.errorMessage != null &&
+              curr.errorMessage != prev.errorMessage) ||
+          curr.cameraErrorMessage != prev.cameraErrorMessage,
       listener: (context, state) {
+        final cubit = context.read<ScannerCubit>();
+
         if (state.errorMessage != null) {
+          final message = state.errorMessage!;
+          cubit.clearError();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(message),
               behavior: SnackBarBehavior.floating,
             ),
           );
-          context.read<ScannerCubit>().clearError();
+          return;
         }
+
+        final cameraError = state.cameraErrorMessage;
+        _errorSnackBarDebounce?.cancel();
+        if (cameraError == null ||
+            state.isCameraReady ||
+            state.isPermissionDenied) {
+          return;
+        }
+        _errorSnackBarDebounce = Timer(
+          const Duration(milliseconds: 1200),
+          () {
+            if (_isDisposed || !mounted) return;
+            final current = context.read<ScannerCubit>().state;
+            if (current.isCameraReady || current.isPermissionDenied) return;
+            final persistentError = current.cameraErrorMessage;
+            if (persistentError == null || persistentError != cameraError) {
+              return;
+            }
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(persistentError),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          },
+        );
       },
       builder: (context, state) {
         final controller = _cameraController;
