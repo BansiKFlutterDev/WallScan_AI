@@ -49,6 +49,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final mediaSize = MediaQuery.sizeOf(context);
     final heroHeight = (mediaSize.height * 0.46).clamp(300.0, 460.0);
     final ringSize = (mediaSize.width * 0.52).clamp(150.0, 210.0);
+    final compactHeight = mediaSize.height < 700;
+    final onboardingHeadline = compactHeight
+        ? textTheme.headlineLarge
+        : textTheme.displayLarge;
 
     return BlocProvider(
       create: (_) => OnboardingCubit(),
@@ -315,10 +319,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Flexible(
+                          Expanded(
                             child: SingleChildScrollView(
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.gutterLg,
+                              ),
                               child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
                                 children: List.generate(state.steps.length, (
@@ -344,10 +351,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                 }),
                               ),
                               const SizedBox(height: AppSpacing.gutterMd),
-                              Text(
-                                headline,
-                                style: textTheme.displayLarge,
-                              ),
+                              Text(headline, style: onboardingHeadline),
                               const SizedBox(height: AppSpacing.gutterMd),
                               Text(
                                 description,
@@ -359,7 +363,6 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               ),
                             ),
                           ),
-                          const Spacer(),
                           NavyPrimaryButton(
                             label: state.isLastPage
                                 ? l10n.getStarted
