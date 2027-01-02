@@ -24,6 +24,7 @@ import 'features/scanner/presentation/pages/image_preview_screen.dart';
 import 'features/settings/presentation/pages/about_privacy_screen.dart';
 import 'features/splash/presentation/pages/splash_screen.dart';
 
+
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EnvConfig.load();
